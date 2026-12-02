@@ -541,12 +541,12 @@ button {
 
 .ref-hero-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: clamp(var(--space-xl), 3vw, var(--space-2xl));
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(var(--space-lg), 3.5vw, var(--space-2xl));
   align-items: center;
   position: relative;
   z-index: 2;
-  max-width: 1200px;
+  max-width: 1180px;
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
@@ -586,7 +586,7 @@ button {
   font-weight: 900;
   color: var(--color-bordeaux-deep);
   line-height: 1.08;
-  margin: 6px 0 14px;
+  margin: 8px 0 16px;
   letter-spacing: 0.01em;
   transition: color 0.35s ease;
 }
@@ -596,16 +596,16 @@ button {
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.35;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   transition: color 0.35s ease;
 }
 
 .ref-hero-desc {
   font-size: clamp(1.05rem, 1.25vw, 1.188rem); /* 18px - 19px */
   color: var(--text-secondary);
-  line-height: 1.58;
-  max-width: 530px;
-  margin-bottom: 22px;
+  line-height: 1.6;
+  max-width: 520px;
+  margin-bottom: 26px;
   transition: color 0.35s ease;
 }
 
@@ -613,7 +613,7 @@ button {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .ref-hero-action-row .ref-btn-pill {
@@ -723,26 +723,26 @@ button {
 .hero-float-card {
   --card-rot: 0deg;
   position: absolute;
-  background: rgba(255, 250, 251, 0.76);
+  background: rgba(255, 250, 251, 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(193, 139, 157, 0.42);
-  border-radius: 12px;
+  border: 1px solid rgba(193, 139, 157, 0.35);
+  border-radius: 10px;
   padding: 8px;
   box-shadow:
-    0 12px 28px -6px rgba(43, 25, 35, 0.14),
-    0 2px 8px rgba(43, 25, 35, 0.06);
+    0 8px 20px -6px rgba(43, 25, 35, 0.10),
+    0 2px 6px rgba(43, 25, 35, 0.04);
   transform: rotate(var(--card-rot));
   transition: opacity 0.4s ease, border-color 0.4s ease;
   will-change: transform;
 }
 
 [data-theme="dark"] .hero-float-card {
-  background: rgba(34, 19, 28, 0.72);
-  border-color: rgba(193, 139, 157, 0.28);
+  background: rgba(34, 19, 28, 0.78);
+  border-color: rgba(193, 139, 157, 0.24);
   box-shadow:
-    0 16px 34px -6px rgba(0, 0, 0, 0.5),
-    0 2px 10px rgba(0, 0, 0, 0.28);
+    0 10px 24px -6px rgba(0, 0, 0, 0.38),
+    0 2px 8px rgba(0, 0, 0, 0.20);
 }
 
 .hero-float-photo {
@@ -799,40 +799,40 @@ button {
 
 /* Posicionamento e flutuação discreta dos 4 cards ao redor das personagens */
 .hero-float-card--note {
-  top: 12px;
-  left: -4px;
-  width: 134px;
-  opacity: 0.9;
-  --card-rot: -6deg;
+  top: 16px;
+  left: 4px;
+  width: 136px;
+  opacity: 0.94;
+  --card-rot: -2.8deg;
   animation: heroFloatGentleA 8.5s ease-in-out infinite;
 }
 
 .hero-float-card--hallway {
-  top: 18px;
-  right: -6px;
-  width: 134px;
-  opacity: 0.9;
-  --card-rot: 5.5deg;
+  top: 22px;
+  right: 4px;
+  width: 136px;
+  opacity: 0.94;
+  --card-rot: 2.6deg;
   animation: heroFloatGentleB 9.2s ease-in-out -2.8s infinite;
 }
 
 .hero-float-card--chat {
   bottom: 24px;
-  left: -26px;
-  width: 164px;
+  left: -14px;
+  width: 160px;
   padding: 9px 11px;
-  opacity: 0.94;
-  --card-rot: -3deg;
+  opacity: 0.95;
+  --card-rot: -1.8deg;
   animation: heroFloatGentleB 7.8s ease-in-out -1.4s infinite;
 }
 
 .hero-float-card--quote {
-  bottom: 44px;
-  right: -24px;
-  width: 152px;
+  bottom: 34px;
+  right: -12px;
+  width: 156px;
   padding: 9px 11px;
-  opacity: 0.92;
-  --card-rot: 3.2deg;
+  opacity: 0.95;
+  --card-rot: 1.8deg;
   animation: heroFloatGentleA 8.8s ease-in-out -4.1s infinite;
 }
 
@@ -859,22 +859,22 @@ button {
   will-change: transform;
 }
 
-/* Plano Traseiro Esquerdo: Clara (posicionamento aberto para preservar 100% do rosto) */
+/* Plano Traseiro Esquerdo: Clara (separação horizontal limpa para não misturar cabelos/rostos) */
 .hero-char-plane--back-left {
   --hero-side-chars-y: 0px;
-  left: -24px;
-  bottom: 52px;
-  width: 242px;
+  left: -34px;
+  bottom: 50px;
+  width: 228px;
   z-index: 3;
   transform: translate3d(0, var(--hero-side-chars-y), 0);
 }
 
-/* Plano Traseiro Direito: Melissa (posicionamento aberto para preservar 100% do rosto) */
+/* Plano Traseiro Direito: Melissa (separação horizontal limpa para não misturar cabelos/rostos) */
 .hero-char-plane--back-right {
   --hero-side-chars-y: 0px;
-  right: -24px;
-  bottom: 54px;
-  width: 242px;
+  right: -34px;
+  bottom: 52px;
+  width: 228px;
   z-index: 3;
   transform: translate3d(0, var(--hero-side-chars-y), 0);
 }
@@ -885,7 +885,7 @@ button {
   --hero-main-char-scale: 1;
   left: 50%;
   bottom: 12px;
-  width: 288px;
+  width: 284px;
   z-index: 5;
   transform: translate3d(-50%, var(--hero-main-char-y), 0) scale(var(--hero-main-char-scale));
   transform-origin: center bottom;
@@ -899,60 +899,60 @@ button {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Integração Pura com o Fundo via Máscara de Transparência (sem caixa ou faixa na base) */
+/* Integração Pura e Delicada com o Fundo (sem sombra escura pesada na base) */
 .hero-char-cutout--main {
-  filter: drop-shadow(0 14px 24px rgba(43, 25, 35, 0.22));
+  filter: none;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 62%,
-    rgba(0, 0, 0, 0.72) 77%,
-    rgba(0, 0, 0, 0.20) 90%,
+    #000 58%,
+    rgba(0, 0, 0, 0.72) 74%,
+    rgba(0, 0, 0, 0.22) 89%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 62%,
-    rgba(0, 0, 0, 0.72) 77%,
-    rgba(0, 0, 0, 0.20) 90%,
+    #000 58%,
+    rgba(0, 0, 0, 0.72) 74%,
+    rgba(0, 0, 0, 0.22) 89%,
     transparent 100%
   );
 }
 
 [data-theme="dark"] .hero-char-cutout--main {
-  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.58));
+  filter: none;
 }
 
 .hero-char-cutout--side {
-  opacity: 0.92;
-  filter: drop-shadow(0 10px 20px rgba(43, 25, 35, 0.16));
+  opacity: 0.90;
+  filter: none;
 }
 
 .hero-char-cutout--left {
   -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.58) 74%, rgba(0, 0, 0, 0.10) 90%, transparent 100%),
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 30%, #000 100%);
+    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.58) 74%, rgba(0, 0, 0, 0.10) 90%, transparent 100%),
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 30%, #000 100%);
+    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
   mask-composite: intersect;
 }
 
 .hero-char-cutout--right {
   -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.58) 74%, rgba(0, 0, 0, 0.10) 90%, transparent 100%),
-    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 30%, #000 100%);
+    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
+    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.58) 74%, rgba(0, 0, 0, 0.10) 90%, transparent 100%),
-    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 30%, #000 100%);
+    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
+    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
   mask-composite: intersect;
 }
 
 [data-theme="dark"] .hero-char-cutout--side {
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.48));
+  filter: none;
 }
 
 /* Microinteração sutil de profundidade ao passar o cursor */
