@@ -1117,6 +1117,7 @@ button {
   width: 100%;
   height: 140px;
   object-fit: cover;
+  object-position: center 45%;
 }
 
 .doc-meta-id {
@@ -1207,10 +1208,9 @@ button {
 }
 
 .panel-tag-badges {
-  display: flex;
-  gap: var(--space-xs);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-xs);
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 10px;
 }
 
 .dark-badge {
