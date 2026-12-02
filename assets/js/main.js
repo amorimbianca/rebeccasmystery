@@ -342,7 +342,9 @@ function initScrollSystem() {
   const heroTextCol = heroSection ? heroSection.querySelector(".ref-hero-text-col") : null;
   const heroPortal = heroSection ? heroSection.querySelector(".ref-hero-keyart-portal") : null;
   const heroGlow = heroSection ? heroSection.querySelector(".ref-hero-portal-glow") : null;
-  const heroMedia = heroSection ? heroSection.querySelector(".ref-hero-portal-media") : null;
+  const heroCardsLayers = heroSection ? Array.from(heroSection.querySelectorAll(".hero-floating-cards-layer")) : [];
+  const heroSideChars = heroSection ? Array.from(heroSection.querySelectorAll(".hero-char-plane--back-left, .hero-char-plane--back-right")) : [];
+  const heroMainChar = heroSection ? heroSection.querySelector(".hero-char-plane--front") : null;
 
   const sections = mainContent
     ? Array.from(mainContent.querySelectorAll("section[id]"))
@@ -449,39 +451,53 @@ function initScrollSystem() {
       heroGlow.style.setProperty("--hero-glow-y", "0px");
       heroGlow.style.setProperty("--hero-glow-scale", "1");
     }
-    if (heroMedia) {
-      heroMedia.style.setProperty("--hero-img-y", "0px");
-      heroMedia.style.setProperty("--hero-img-scale", "1");
+    heroCardsLayers.forEach(el => el.style.setProperty("--hero-cards-y", "0px"));
+    heroSideChars.forEach(el => el.style.setProperty("--hero-side-chars-y", "0px"));
+    if (heroMainChar) {
+      heroMainChar.style.setProperty("--hero-main-char-y", "0px");
+      heroMainChar.style.setProperty("--hero-main-char-scale", "1");
     }
   };
 
-  // Aplica o Parallax nas 4 camadas da Hero com velocidades distintas e desaceleração suave
+  // Aplica o Parallax nas camadas da Hero com velocidades distintas e desaceleração suave
   const applyHeroLayers = (progress) => {
     if (!heroSection) return;
     const eased = 1 - Math.pow(1 - progress, 2.1);
 
     // CAMADA 1 — FUNDO (deslocamento lento + escala suave para evitar bordas vazias)
     if (heroBg) {
-      const bgY = (-32 * eased * intensity).toFixed(2);
-      const bgScale = (1.04 + 0.06 * eased * intensity).toFixed(4);
+      const bgY = (-24 * eased * intensity).toFixed(2);
+      const bgScale = (1.04 + 0.05 * eased * intensity).toFixed(4);
       heroBg.style.setProperty("--hero-bg-y", `${bgY}px`);
       heroBg.style.setProperty("--hero-bg-scale", bgScale);
     }
 
-    // CAMADA 2 — IMAGEM PRINCIPAL (moldura e arte interna em velocidades independentes)
+    // CAMADA 2 — COMPOSIÇÃO EM CAMADAS DAS PERSONAGENS & CARDS FLUTUANTES
     if (heroPortal) {
-      const portalY = (-68 * eased * intensity).toFixed(2);
-      const portalScale = (1 - 0.032 * eased * intensity).toFixed(4);
+      const portalY = (-28 * eased * intensity).toFixed(2);
+      const portalScale = (1 - 0.018 * eased * intensity).toFixed(4);
       heroPortal.style.setProperty("--hero-portal-y", `${portalY}px`);
       heroPortal.style.setProperty("--hero-portal-scale", portalScale);
     }
 
-    if (heroMedia) {
-      // Escala segura sincronizada ao deslocamento interno: zero frestas nas bordas da moldura
-      const imgScale = (1 + 0.095 * eased * intensity).toFixed(4);
-      const imgY = (14 * eased * intensity).toFixed(2);
-      heroMedia.style.setProperty("--hero-img-y", `${imgY}px`);
-      heroMedia.style.setProperty("--hero-img-scale", imgScale);
+    if (heroCardsLayers.length) {
+      heroCardsLayers.forEach(el => {
+        const isFront = el.classList.contains("hero-floating-cards-layer--front");
+        const cardsY = ((isFront ? -14 : 18) * eased * intensity).toFixed(2);
+        el.style.setProperty("--hero-cards-y", `${cardsY}px`);
+      });
+    }
+
+    if (heroSideChars.length) {
+      const sideY = (10 * eased * intensity).toFixed(2);
+      heroSideChars.forEach(el => el.style.setProperty("--hero-side-chars-y", `${sideY}px`));
+    }
+
+    if (heroMainChar) {
+      const mainY = (-8 * eased * intensity).toFixed(2);
+      const mainScale = (1 + 0.032 * eased * intensity).toFixed(4);
+      heroMainChar.style.setProperty("--hero-main-char-y", `${mainY}px`);
+      heroMainChar.style.setProperty("--hero-main-char-scale", mainScale);
     }
 
     // CAMADA 3 — ELEMENTO DECORATIVO EXISTENTE (aura atmosférica em plano independente)
