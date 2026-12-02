@@ -53,7 +53,7 @@ Rebecca's Misterys/
     └── images/
         ├── saint_claire_hero.jpg    # Fachada externa da Academia Saint Claire (Hero)
         ├── school_hallway.jpg       # Corredor com armários da escola
-        ├── investigation_desk.jpg   # Mesa de investigação temporal e diário
+        ├── evidence_note.jpg        # Fotografia da evidência material (bilhete rasgado)
         ├── play_visual.jpg          # Biblioteca gótica para a seção de Jogar
         └── characters/
             ├── melissa.jpg          # Retrato da protagonista Melissa
