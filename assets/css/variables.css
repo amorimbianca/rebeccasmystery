@@ -31,8 +31,8 @@
 
   /* --- Textos e Tipografia --- */
   --text-primary: #2B1923;             /* Texto principal em bordô quase preto */
-  --text-secondary: #5C3A4A;           /* Texto secundário em ameixa médio */
-  --text-muted: #8A6475;               /* Texto auxiliar em malva suave */
+  --text-secondary: #543343;           /* Texto secundário em ameixa médio (WCAG AA+) */
+  --text-muted: #6E4B5B;               /* Texto auxiliar em malva legível (WCAG AA) */
   --text-inverse: #FFFFFF;
   --text-inverse-muted: rgba(255, 255, 255, 0.9);
   --text-inverse-faint: rgba(255, 255, 255, 0.7);
@@ -147,17 +147,17 @@
   --bg-section-light: #160F14;         /* Hero e seções claras passam a #160F14 */
   --bg-section-pink: #341D2B;          /* Seção colorida passa a vinho profundo discreto */
   --bg-section-pink-deep: #25141E;     /* Degradê suave e intimista */
-  --bg-panel-dark: #1E1219;            /* Painel escuro rico com bordas sutis */
-  --bg-card: #281A24;                  /* Cards de fundo sólido suave */
-  --bg-card-subtle: #33202E;           /* Superfícies secundárias de apoio */
+  --bg-panel-dark: #22131C;            /* Painel escuro rico com bordas sutis */
+  --bg-card: #2E1E29;                  /* Cards de fundo sólido com separação clara */
+  --bg-card-subtle: #382433;           /* Superfícies secundárias de apoio */
   --bg-header: rgba(22, 15, 20, 0.94); /* Header escuro translúcido */
   --bg-header-scrolled: rgba(28, 18, 25, 0.98);
   --bg-footer: #120C10;                /* Rodapé escuro */
 
   /* --- Textos e Tipografia (Dark Mode) --- */
-  --text-primary: #F3E8EC;             /* Texto principal claro e luminoso */
-  --text-secondary: #C5ADB7;           /* Rosé claro suave para leitura */
-  --text-muted: #947B86;               /* Malva atenuado para metadados */
+  --text-primary: #F7F0EF;             /* Texto principal creme rosado luminoso */
+  --text-secondary: #DEC9D1;           /* Rosé claro suave para leitura confortável */
+  --text-muted: #BCA3AE;               /* Malva claro legível para metadados */
   --text-inverse: #160F14;             /* Texto sobre fundos claros */
   --text-inverse-muted: #2B1923;
   --text-inverse-faint: #472E3B;
@@ -168,19 +168,19 @@
   --text-dark-faint: var(--text-muted);
 
   /* --- Cores de Marca / Acentos Sofisticados (Dark Mode) --- */
-  --color-bordeaux-deep: #F3E8EC;      /* Títulos em tom claro arejado */
-  --color-pink-vibrant: #C17D94;       /* Rosé elegante sem saturação excessiva */
-  --color-pink-hero: #A87589;          /* Malva rosado */
+  --color-bordeaux-deep: #F7F0EF;      /* Títulos em creme rosado luminoso */
+  --color-pink-vibrant: #D290A6;       /* Rosé antigo luminoso para legibilidade */
+  --color-pink-hero: #B88498;          /* Malva rosado */
   --color-pink-darker: #773D57;        /* Bordô suave */
-  --color-rose-bright: #D2A6B4;        /* Rosé claro discreto */
+  --color-rose-bright: #E2B8C6;        /* Rosé claro discreto */
   --color-rose-badge: #38212F;         /* Badge escura com borda sutil */
-  --color-rose-aged: #C5ADB7;
+  --color-rose-aged: #D9C3CC;
 
   /* --- Bordas & Divisórias (Dark Mode) --- */
-  --border-subtle: #513044;
-  --border-medium: #673E57;
-  --border-strong: #8A5274;
-  --border-panel-dark: #513044;
+  --border-subtle: rgba(210, 166, 180, 0.24);
+  --border-medium: rgba(210, 166, 180, 0.38);
+  --border-strong: rgba(210, 166, 180, 0.56);
+  --border-panel-dark: rgba(210, 166, 180, 0.28);
 
   /* --- Pílulas e Destaques (Dark Mode) --- */
   --pill-bg-pink: #773D57;             /* Bordô acolhedor para tags */
