@@ -1315,30 +1315,30 @@ button {
   border-radius: var(--radius-md);
   padding: var(--space-sm);
   box-shadow: var(--shadow-sticker);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   align-items: center;
 }
 
 .ref-char-horizontal-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-pink-vibrant);
-  box-shadow: 0 6px 18px rgba(43, 25, 35, 0.12);
+  border-color: var(--border-medium);
+  box-shadow: 0 6px 16px rgba(43, 25, 35, 0.1);
 }
 
 .ref-char-thumb-wrap {
-  width: 75px;
-  height: 95px;
+  width: 78px;
+  height: 100px;
   border-radius: var(--radius-sm);
   overflow: hidden;
   position: relative;
   flex-shrink: 0;
+  background-color: #12090F;
 }
 
 .ref-char-thumb-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 12%;
 }
 
 .ref-char-badge {
@@ -1389,19 +1389,8 @@ button {
 .ref-char-desc {
   font-size: var(--font-size-aux);
   color: var(--text-secondary);
-  line-height: 1.45;
-  margin-bottom: 6px;
-}
-
-.ref-char-action {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  text-transform: uppercase;
+  line-height: 1.48;
+  margin-bottom: 0;
 }
 
 /* Coluna Smartphone Proporcional */
@@ -1468,6 +1457,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 15%;
 }
 
 .phone-profile-bar strong {
@@ -1484,8 +1474,8 @@ button {
 .phone-notifications-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 190px;
+  gap: 7px;
+  min-height: 170px;
 }
 
 .phone-bubble {
@@ -1529,6 +1519,67 @@ button {
   font-weight: 700;
 }
 
+/* Botão Funcional de Ligação para o CVV (188) integrado ao celular */
+.phone-cvv-support {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(193, 139, 157, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone-cvv-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-rose-light);
+  opacity: 0.9;
+  text-align: center;
+}
+
+.phone-cvv-call-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #622D45 0%, #8A4A65 100%);
+  border: 1px solid rgba(210, 166, 180, 0.45);
+  color: #F7F0EF;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(22, 10, 18, 0.45);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.phone-cvv-call-btn:hover,
+.phone-cvv-call-btn:focus-visible {
+  background: linear-gradient(135deg, #743652 0%, #A05A77 100%);
+  border-color: rgba(247, 240, 239, 0.75);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(98, 45, 69, 0.45);
+  outline: none;
+}
+
+.phone-cvv-call-btn:active {
+  transform: translateY(0);
+}
+
+.phone-cvv-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
 .phone-callout-tag {
   position: absolute;
   background: var(--bg-card);
@@ -1545,16 +1596,16 @@ button {
 }
 
 .phone-callout--top {
-  top: -14px;
-  left: -12px;
-  transform: rotate(-4deg);
+  top: -28px;
+  left: -16px;
+  transform: rotate(-3deg);
   z-index: 4;
 }
 
 .phone-callout--bottom {
-  bottom: -10px;
-  right: -12px;
-  transform: rotate(3deg);
+  bottom: -26px;
+  right: -16px;
+  transform: rotate(2.5deg);
   z-index: 4;
 }
 
@@ -1609,6 +1660,8 @@ button {
   height: 32px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 15%;
+  background-color: #12090F;
   border: 2px solid var(--bg-card);
   margin-left: -8px;
 }

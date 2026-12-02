@@ -658,15 +658,6 @@ function initScrollSystem() {
 let lastActiveElement = null;
 
 function initModals() {
-  const dossierModal = document.getElementById("dossier-modal");
-  const dossierCloseBtn = document.getElementById("dossier-modal-close");
-
-  if (dossierCloseBtn && dossierModal) {
-    dossierCloseBtn.addEventListener("click", () => {
-      closeModal(dossierModal);
-    });
-  }
-
   const playModal = document.getElementById("play-modal");
   const playCloseBtn = document.getElementById("play-modal-close");
 
@@ -677,13 +668,11 @@ function initModals() {
   }
 
   window.addEventListener("click", (e) => {
-    if (dossierModal && e.target === dossierModal) closeModal(dossierModal);
     if (playModal && e.target === playModal) closeModal(playModal);
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (dossierModal?.classList.contains("open")) closeModal(dossierModal);
       if (playModal?.classList.contains("open")) closeModal(playModal);
     }
   });
