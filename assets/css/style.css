@@ -1236,20 +1236,35 @@ button {
 }
 
 /* ==========================================================================
-   SEÇÃO 4 — SEÇÃO DE INVESTIGAÇÃO
+   SEÇÃO 4 — SEÇÃO DE INVESTIGAÇÃO (CENTRALIZADA, PROPORCIONAL E UNIFORME)
    ========================================================================== */
 .section-investigation-phone {
   background-color: var(--bg-section-light);
-  padding: clamp(2.25rem, 5vh, var(--space-3xl)) 0;
+  padding: clamp(3.5rem, 7vh, 5rem) 0 clamp(4.25rem, 8vh, 5.75rem);
   position: relative;
   transition: var(--theme-transition);
 }
 
 .investigation-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.95fr;
-  gap: var(--space-2xl);
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
   align-items: center;
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.investigation-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  width: 100%;
+}
+
+.investigation-text-col .ref-lead-tag {
+  margin-bottom: 8px;
 }
 
 .investigation-title {
@@ -1257,24 +1272,25 @@ button {
   font-size: var(--font-size-h2);
   font-weight: 900;
   color: var(--color-bordeaux-deep);
-  line-height: 1.2;
-  margin: var(--space-xs) 0 var(--space-xs);
+  line-height: 1.16;
+  margin: 0 0 12px;
   transition: color 0.35s ease;
 }
 
 .investigation-desc {
   font-size: var(--font-size-body);
   color: var(--text-secondary);
-  line-height: 1.55;
-  margin-bottom: var(--space-md);
+  line-height: 1.56;
+  max-width: 540px;
+  margin: 0 0 18px;
   transition: color 0.35s ease;
 }
 
 .investigation-pills-row {
   display: flex;
-  gap: var(--space-xs);
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: var(--space-md);
+  margin-bottom: 24px;
 }
 
 .inv-pill {
@@ -1283,7 +1299,7 @@ button {
   font-family: var(--font-display);
   font-size: var(--font-size-nav);
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
 }
@@ -1300,20 +1316,23 @@ button {
   color: #FFFFFF;
 }
 
-/* Mini Dossiês Horizontais das Alunas */
+/* Cards Informativos Padronizados das Alunas */
 .chars-mini-dossier-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: 14px;
+  width: 100%;
 }
 
 .ref-char-horizontal-card {
+  width: 100%;
+  min-height: 130px;
   display: flex;
-  gap: var(--space-sm);
+  gap: 16px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: var(--space-sm);
+  padding: 14px 18px;
   box-shadow: var(--shadow-sticker);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   align-items: center;
@@ -1325,8 +1344,8 @@ button {
 }
 
 .ref-char-thumb-wrap {
-  width: 78px;
-  height: 100px;
+  width: 80px;
+  height: 102px;
   border-radius: var(--radius-sm);
   overflow: hidden;
   position: relative;
@@ -1346,27 +1365,35 @@ button {
   bottom: 3px;
   left: 3px;
   right: 3px;
-  background: rgba(34, 19, 28, 0.9);
+  background: rgba(34, 19, 28, 0.92);
   color: var(--color-rose-light);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-family: var(--font-display);
+  line-height: 1.2;
   text-align: center;
-  padding: 1px 0;
-  border-radius: 2px;
+  padding: 2px 3px;
+  border-radius: 3px;
 }
 
 .ref-char-info {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .ref-char-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 3px;
 }
 
 .ref-char-header h4 {
   font-size: 1.15rem;
+  line-height: 1.2;
   color: var(--color-bordeaux-deep);
 }
 
@@ -1375,21 +1402,24 @@ button {
   font-size: var(--font-size-aux);
   color: var(--color-pink-vibrant);
   font-weight: 700;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
 }
 
 .ref-char-role {
   font-size: var(--font-size-aux);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--color-pink-vibrant);
   font-weight: 700;
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 6px;
 }
 
 .ref-char-desc {
   font-size: var(--font-size-aux);
   color: var(--text-secondary);
-  line-height: 1.48;
+  line-height: 1.5;
   margin-bottom: 0;
 }
 
@@ -1397,11 +1427,14 @@ button {
 .investigation-phone-col {
   display: flex;
   justify-content: center;
+  align-items: center;
+  align-self: end;
+  padding-bottom: 4px;
   position: relative;
 }
 
 .school-phone-device {
-  width: 290px;
+  width: min(290px, 100%);
   background: #1C1118;
   border-radius: 36px;
   border: 5px solid #2B1923;
@@ -2247,7 +2280,31 @@ button {
   .ref-hero-portal-img { object-position: center 8%; }
   .pink-grid-container { grid-template-columns: 1fr; gap: var(--space-xl); }
   .dark-panel-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
-  .investigation-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .investigation-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    gap: 44px;
+  }
+  .investigation-text-col {
+    align-items: center;
+    text-align: center;
+  }
+  .investigation-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .investigation-pills-row {
+    justify-content: center;
+  }
+  .ref-char-horizontal-card {
+    text-align: left;
+  }
+  .investigation-phone-col {
+    align-self: center;
+    padding-top: 8px;
+    padding-bottom: 0;
+    width: 100%;
+  }
   .evidence-cards-carousel { grid-template-columns: repeat(2, 1fr); }
   .evidence-help-bar { flex-direction: column; align-items: stretch; text-align: center; }
   .help-bar-actions { justify-content: center; }
@@ -2309,6 +2366,17 @@ button {
   .ref-hero-keyart-portal { max-width: 280px; height: 390px; }
   .ref-hero-portal-frame { border-radius: 40px 40px 18px 18px; }
   .ref-hero-portal-img { object-position: center 6%; }
+
+  /* Padronização compacta dos cards da investigação no mobile */
+  .ref-char-horizontal-card {
+    min-height: 120px;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .ref-char-thumb-wrap {
+    width: 72px;
+    height: 94px;
+  }
 
   .nav-link--cta { margin-left: 0; }
   .help-bar-actions { flex-direction: column; }
