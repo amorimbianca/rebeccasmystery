@@ -341,10 +341,7 @@ function initScrollSystem() {
   const heroBg = heroSection ? heroSection.querySelector(".hero-parallax-bg") : null;
   const heroTextCol = heroSection ? heroSection.querySelector(".ref-hero-text-col") : null;
   const heroPortal = heroSection ? heroSection.querySelector(".ref-hero-keyart-portal") : null;
-  const heroGlow = heroSection ? heroSection.querySelector(".ref-hero-portal-glow") : null;
-  const heroCardsLayers = heroSection ? Array.from(heroSection.querySelectorAll(".hero-floating-cards-layer")) : [];
-  const heroSideChars = heroSection ? Array.from(heroSection.querySelectorAll(".hero-char-plane--back-left, .hero-char-plane--back-right")) : [];
-  const heroMainChar = heroSection ? heroSection.querySelector(".hero-char-plane--front") : null;
+  const heroEditorialImg = heroSection ? heroSection.querySelector(".hero-editorial-img") : null;
 
   const sections = mainContent
     ? Array.from(mainContent.querySelectorAll("section[id]"))
@@ -447,15 +444,9 @@ function initScrollSystem() {
       heroPortal.style.setProperty("--hero-portal-y", "0px");
       heroPortal.style.setProperty("--hero-portal-scale", "1");
     }
-    if (heroGlow) {
-      heroGlow.style.setProperty("--hero-glow-y", "0px");
-      heroGlow.style.setProperty("--hero-glow-scale", "1");
-    }
-    heroCardsLayers.forEach(el => el.style.setProperty("--hero-cards-y", "0px"));
-    heroSideChars.forEach(el => el.style.setProperty("--hero-side-chars-y", "0px"));
-    if (heroMainChar) {
-      heroMainChar.style.setProperty("--hero-main-char-y", "0px");
-      heroMainChar.style.setProperty("--hero-main-char-scale", "1");
+    if (heroEditorialImg) {
+      heroEditorialImg.style.setProperty("--hero-img-y", "0px");
+      heroEditorialImg.style.setProperty("--hero-img-scale", "1");
     }
   };
 
@@ -472,40 +463,19 @@ function initScrollSystem() {
       heroBg.style.setProperty("--hero-bg-scale", bgScale);
     }
 
-    // CAMADA 2 — COMPOSIÇÃO EM CAMADAS DAS PERSONAGENS & CARDS FLUTUANTES
+    // CAMADA 2 — IMAGEM PRINCIPAL EM MOLDURA ORGÂNICA
     if (heroPortal) {
-      const portalY = (-28 * eased * intensity).toFixed(2);
+      const portalY = (-26 * eased * intensity).toFixed(2);
       const portalScale = (1 - 0.018 * eased * intensity).toFixed(4);
       heroPortal.style.setProperty("--hero-portal-y", `${portalY}px`);
       heroPortal.style.setProperty("--hero-portal-scale", portalScale);
     }
 
-    if (heroCardsLayers.length) {
-      heroCardsLayers.forEach(el => {
-        const isFront = el.classList.contains("hero-floating-cards-layer--front");
-        const cardsY = ((isFront ? -14 : 18) * eased * intensity).toFixed(2);
-        el.style.setProperty("--hero-cards-y", `${cardsY}px`);
-      });
-    }
-
-    if (heroSideChars.length) {
-      const sideY = (10 * eased * intensity).toFixed(2);
-      heroSideChars.forEach(el => el.style.setProperty("--hero-side-chars-y", `${sideY}px`));
-    }
-
-    if (heroMainChar) {
-      const mainY = (-8 * eased * intensity).toFixed(2);
-      const mainScale = (1 + 0.032 * eased * intensity).toFixed(4);
-      heroMainChar.style.setProperty("--hero-main-char-y", `${mainY}px`);
-      heroMainChar.style.setProperty("--hero-main-char-scale", mainScale);
-    }
-
-    // CAMADA 3 — ELEMENTO DECORATIVO EXISTENTE (aura atmosférica em plano independente)
-    if (heroGlow) {
-      const glowY = (22 * eased * intensity).toFixed(2);
-      const glowScale = (1 + 0.08 * eased * intensity).toFixed(4);
-      heroGlow.style.setProperty("--hero-glow-y", `${glowY}px`);
-      heroGlow.style.setProperty("--hero-glow-scale", glowScale);
+    if (heroEditorialImg) {
+      const imgY = (10 * eased * intensity).toFixed(2);
+      const imgScale = (1 + 0.04 * eased * intensity).toFixed(4);
+      heroEditorialImg.style.setProperty("--hero-img-y", `${imgY}px`);
+      heroEditorialImg.style.setProperty("--hero-img-scale", imgScale);
     }
 
     // CAMADA 4 — TEXTOS E BOTÕES (deslocamento mínimo, preservando total legibilidade)

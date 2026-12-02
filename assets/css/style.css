@@ -643,14 +643,14 @@ button {
   z-index: 2;
 }
 
-/* Container da Composição Visual da Hero (Sem Moldura Retangular) */
+/* Container da Composição Visual da Hero */
 .ref-hero-keyart-portal {
   --hero-portal-y: 0px;
   --hero-portal-scale: 1;
   position: relative;
   width: 100%;
-  max-width: 470px;
-  height: 530px;
+  max-width: 420px;
+  height: 520px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -658,310 +658,37 @@ button {
   will-change: transform;
 }
 
-/* 1. Iluminação Ambiente Suave / Glow Atmosférico Difuso (Camada 3 — Decorativo Existente)
-   Gradiente radial multi-paradas sem filter: blur pesado para máxima fluidez durante o scroll */
-.ref-hero-portal-glow {
-  --hero-glow-y: 0px;
-  --hero-glow-scale: 1;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate3d(-50%, calc(-50% + var(--hero-glow-y)), 0) scale(var(--hero-glow-scale));
-  width: 138%;
-  height: 130%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 48%,
-    rgba(193, 139, 157, 0.28) 0%,
-    rgba(193, 139, 157, 0.17) 26%,
-    rgba(150, 100, 119, 0.09) 48%,
-    rgba(150, 100, 119, 0.025) 64%,
-    transparent 76%
-  );
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform;
-}
-
-[data-theme="dark"] .ref-hero-portal-glow {
-  background: radial-gradient(
-    ellipse at 50% 48%,
-    rgba(193, 139, 157, 0.36) 0%,
-    rgba(168, 90, 117, 0.24) 30%,
-    rgba(98, 45, 69, 0.14) 52%,
-    rgba(42, 14, 24, 0.04) 68%,
-    transparent 80%
-  );
-}
-
-/* 2. Palco Livre Sem Moldura: Personagens Recortadas + Cards Investigativos Flutuantes */
-.hero-layered-stage {
+/* Moldura Orgânica Única, Limpa e Elegante (inspirada na referência) */
+.hero-editorial-frame {
   position: relative;
   width: 100%;
   height: 100%;
-  z-index: 2;
-}
-
-/* Camadas dos Cards Investigativos Flutuantes (Traseiros e Frontais Periféricos) */
-.hero-floating-cards-layer {
-  --hero-cards-y: 0px;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transform: translate3d(0, var(--hero-cards-y), 0);
-  will-change: transform;
-}
-
-.hero-floating-cards-layer--back {
-  z-index: 1;
-}
-
-.hero-floating-cards-layer--front {
-  z-index: 6;
-}
-
-.hero-float-card {
-  --card-rot: 0deg;
-  position: absolute;
-  background: rgba(255, 250, 251, 0.84);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(193, 139, 157, 0.35);
-  border-radius: 10px;
-  padding: 8px;
-  box-shadow:
-    0 8px 20px -6px rgba(43, 25, 35, 0.10),
-    0 2px 6px rgba(43, 25, 35, 0.04);
-  transform: rotate(var(--card-rot));
-  transition: opacity 0.4s ease, border-color 0.4s ease;
-  will-change: transform;
-}
-
-[data-theme="dark"] .hero-float-card {
-  background: rgba(46, 30, 41, 0.88);
-  border-color: rgba(210, 166, 180, 0.36);
-  box-shadow:
-    0 12px 26px -6px rgba(0, 0, 0, 0.45),
-    0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-.hero-float-photo {
-  width: 100%;
-  height: 62px;
-  border-radius: 7px;
+  border-radius: 52% 48% 46% 54% / 44% 52% 48% 56%;
   overflow: hidden;
-  margin-bottom: 6px;
-  background: #1A1017;
+  border: 1.5px solid rgba(193, 139, 157, 0.55);
+  box-shadow: 0 18px 42px -12px rgba(43, 25, 35, 0.16);
+  background: var(--bg-card-subtle);
 }
 
-.hero-float-photo img {
+[data-theme="dark"] .hero-editorial-frame {
+  border-color: rgba(210, 166, 180, 0.42);
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.45);
+}
+
+.hero-editorial-img {
+  --hero-img-y: 0px;
+  --hero-img-scale: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.92;
-}
-
-.hero-float-meta {
+  object-position: center 10%;
   display: block;
-  font-family: var(--font-display);
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-pink-vibrant);
-  line-height: 1.25;
-}
-
-.hero-float-caption {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-top: 2px;
-  line-height: 1.25;
-}
-
-.hero-float-card p {
-  font-size: 0.67rem;
-  color: var(--text-secondary);
-  line-height: 1.38;
-  margin-top: 3px;
-  font-style: italic;
-}
-
-[data-theme="dark"] .hero-float-caption {
-  color: #F7F0EF;
-}
-
-[data-theme="dark"] .hero-float-card p {
-  color: rgba(247, 240, 239, 0.92);
-}
-
-/* Posicionamento e flutuação discreta dos 4 cards ao redor das personagens */
-.hero-float-card--note {
-  top: 16px;
-  left: 4px;
-  width: 136px;
-  opacity: 0.94;
-  --card-rot: -2.8deg;
-  animation: heroFloatGentleA 8.5s ease-in-out infinite;
-}
-
-.hero-float-card--hallway {
-  top: 22px;
-  right: 4px;
-  width: 136px;
-  opacity: 0.94;
-  --card-rot: 2.6deg;
-  animation: heroFloatGentleB 9.2s ease-in-out -2.8s infinite;
-}
-
-.hero-float-card--chat {
-  bottom: 24px;
-  left: -14px;
-  width: 160px;
-  padding: 9px 11px;
-  opacity: 0.95;
-  --card-rot: -1.8deg;
-  animation: heroFloatGentleB 7.8s ease-in-out -1.4s infinite;
-}
-
-.hero-float-card--quote {
-  bottom: 34px;
-  right: -12px;
-  width: 156px;
-  padding: 9px 11px;
-  opacity: 0.95;
-  --card-rot: 1.8deg;
-  animation: heroFloatGentleA 8.8s ease-in-out -4.1s infinite;
-}
-
-@keyframes heroFloatGentleA {
-  0%, 100% { transform: translate3d(0, 0px, 0) rotate(var(--card-rot)); }
-  50% { transform: translate3d(0, -7px, 0) rotate(calc(var(--card-rot) + 0.8deg)); }
-}
-
-@keyframes heroFloatGentleB {
-  0%, 100% { transform: translate3d(0, 0px, 0) rotate(var(--card-rot)); }
-  50% { transform: translate3d(0, 7px, 0) rotate(calc(var(--card-rot) - 0.8deg)); }
-}
-
-/* Camada das Personagens Recortadas em Profundidade (Atrás e À Frente) */
-.hero-characters-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.hero-char-plane {
-  position: absolute;
-  will-change: transform;
-}
-
-/* Plano Traseiro Esquerdo: Clara (separação horizontal limpa para não misturar cabelos/rostos) */
-.hero-char-plane--back-left {
-  --hero-side-chars-y: 0px;
-  left: -34px;
-  bottom: 50px;
-  width: 228px;
-  z-index: 3;
-  transform: translate3d(0, var(--hero-side-chars-y), 0);
-}
-
-/* Plano Traseiro Direito: Melissa (separação horizontal limpa para não misturar cabelos/rostos) */
-.hero-char-plane--back-right {
-  --hero-side-chars-y: 0px;
-  right: -34px;
-  bottom: 52px;
-  width: 228px;
-  z-index: 3;
-  transform: translate3d(0, var(--hero-side-chars-y), 0);
-}
-
-/* Plano Frontal Central: Rebecca */
-.hero-char-plane--front {
-  --hero-main-char-y: 0px;
-  --hero-main-char-scale: 1;
-  left: 50%;
-  bottom: 12px;
-  width: 284px;
-  z-index: 5;
-  transform: translate3d(-50%, var(--hero-main-char-y), 0) scale(var(--hero-main-char-scale));
-  transform-origin: center bottom;
-}
-
-.hero-char-cutout {
-  width: 100%;
-  height: auto;
-  display: block;
-  user-select: none;
+  transform: translate3d(0, var(--hero-img-y), 0) scale(var(--hero-img-scale));
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Integração Pura e Delicada com o Fundo (sem sombra escura pesada na base) */
-.hero-char-cutout--main {
-  filter: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 58%,
-    rgba(0, 0, 0, 0.72) 74%,
-    rgba(0, 0, 0, 0.22) 89%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 58%,
-    rgba(0, 0, 0, 0.72) 74%,
-    rgba(0, 0, 0, 0.22) 89%,
-    transparent 100%
-  );
-}
-
-[data-theme="dark"] .hero-char-cutout--main {
-  filter: none;
-}
-
-.hero-char-cutout--side {
-  opacity: 0.90;
-  filter: none;
-}
-
-.hero-char-cutout--left {
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
-  mask-composite: intersect;
-}
-
-.hero-char-cutout--right {
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
-    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.56) 72%, rgba(0, 0, 0, 0.10) 89%, transparent 100%),
-    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000 28%, #000 100%);
-  mask-composite: intersect;
-}
-
-[data-theme="dark"] .hero-char-cutout--side {
-  filter: none;
-}
-
-/* Microinteração sutil de profundidade ao passar o cursor */
-.ref-hero-keyart-portal:hover .hero-char-cutout--main {
-  transform: translateY(-3px) scale(1.018);
-}
-
-.ref-hero-keyart-portal:hover .hero-char-cutout--side {
-  transform: translateY(-2px);
+.ref-hero-keyart-portal:hover .hero-editorial-img {
+  transform: translate3d(0, var(--hero-img-y), 0) scale(calc(var(--hero-img-scale) * 1.02));
 }
 
 /* Marquee / Ticker Compacto e Independente */
@@ -2457,15 +2184,8 @@ button {
   .ref-hero-text-col { align-items: center; padding-right: 0; margin: 0 auto; }
   .ref-hero-desc { margin-left: auto; margin-right: auto; }
   .ref-hero-action-row { justify-content: center; }
-  .ref-hero-visual-col { max-width: 440px; margin: 0 auto; }
-  .ref-hero-keyart-portal { max-width: 430px; height: 470px; }
-  .hero-char-plane--back-left,
-  .hero-char-plane--back-right { width: 215px; bottom: 38px; }
-  .hero-char-plane--front { width: 262px; }
-  .hero-float-card--note,
-  .hero-float-card--hallway { width: 120px; }
-  .hero-float-card--chat { width: 150px; left: 0; }
-  .hero-float-card--quote { width: 142px; right: 0; }
+  .ref-hero-visual-col { max-width: 380px; margin: 0 auto; }
+  .ref-hero-keyart-portal { max-width: 370px; height: 470px; }
   .pink-grid-container { grid-template-columns: 1fr; gap: var(--space-xl); }
   .dark-panel-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
   .investigation-grid {
@@ -2527,17 +2247,9 @@ button {
   .dossier-modal-layout { grid-template-columns: 1fr; }
   .dossier-modal-img { max-width: 140px; margin: 0 auto; }
   
-  /* Hero Composição em Camadas em Tablets e Dispositivos Médios */
-  .ref-hero-visual-col { max-width: 380px; margin: 0 auto; }
-  .ref-hero-keyart-portal { max-width: 370px; height: 420px; }
-  .hero-char-plane--back-left,
-  .hero-char-plane--back-right { width: 185px; bottom: 34px; }
-  .hero-char-plane--front { width: 226px; }
-  .hero-float-card--note,
-  .hero-float-card--hallway { width: 108px; padding: 6px; }
-  .hero-float-photo { height: 50px; }
-  .hero-float-card--chat { width: 142px; left: 0; bottom: 42px; }
-  .hero-float-card--quote { width: 136px; right: 0; bottom: 60px; }
+  /* Hero Imagem Principal em Tablets e Dispositivos Médios */
+  .ref-hero-visual-col { max-width: 340px; margin: 0 auto; }
+  .ref-hero-keyart-portal { max-width: 330px; height: 420px; }
   .phone-callout-tag { display: none; }
   .film-grain { display: none; }
 }
@@ -2555,19 +2267,9 @@ button {
   .mobile-toggle { width: 32px; height: 32px; }
   .btn-icon-toggle svg { width: 14px; height: 14px; }
   
-  /* Hero Composição em Camadas em Telas Pequenas */
-  .ref-hero-visual-col { max-width: 330px; margin: 0 auto; }
-  .ref-hero-keyart-portal { max-width: 325px; height: 370px; }
-  .hero-char-plane--back-left { width: 158px; left: -12px; bottom: 36px; }
-  .hero-char-plane--back-right { width: 158px; right: -12px; bottom: 38px; }
-  .hero-char-plane--front { width: 192px; bottom: 10px; }
-  .hero-float-card--note { width: 96px; padding: 5px; top: 4px; left: 2px; }
-  .hero-float-card--hallway { width: 96px; padding: 5px; top: 6px; right: 2px; }
-  .hero-float-photo { height: 42px; margin-bottom: 4px; }
-  .hero-float-caption { font-size: 0.6rem; }
-  .hero-float-card--chat { width: 136px; left: -2px; bottom: 6px; padding: 7px 9px; }
-  .hero-float-card--quote { width: 126px; right: -2px; bottom: 18px; padding: 7px 9px; }
-  .hero-float-card p { font-size: 0.6rem; }
+  /* Hero Imagem Principal em Telas Pequenas */
+  .ref-hero-visual-col { max-width: 300px; margin: 0 auto; }
+  .ref-hero-keyart-portal { max-width: 290px; height: 370px; }
 
   /* Padronização compacta dos cards da investigação no mobile */
   .ref-char-horizontal-card {
@@ -2594,35 +2296,22 @@ button {
   .hero-parallax-bg,
   .ref-hero-text-col,
   .ref-hero-keyart-portal,
-  .ref-hero-portal-glow,
-  .hero-floating-cards-layer,
-  .hero-char-plane,
-  .hero-float-card {
+  .hero-editorial-img {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
     will-change: auto !important;
-  }
-  .hero-char-plane--front {
-    transform: translateX(-50%) !important;
   }
 }
 
 body.reduce-motion .hero-parallax-bg,
 body.reduce-motion .ref-hero-text-col,
 body.reduce-motion .ref-hero-keyart-portal,
-body.reduce-motion .ref-hero-portal-glow,
-body.reduce-motion .hero-floating-cards-layer,
-body.reduce-motion .hero-char-plane,
-body.reduce-motion .hero-float-card {
+body.reduce-motion .hero-editorial-img {
   animation: none !important;
   transform: none !important;
   opacity: 1 !important;
   will-change: auto !important;
-}
-
-body.reduce-motion .hero-char-plane--front {
-  transform: translateX(-50%) !important;
 }
 
 /* ==========================================================================
