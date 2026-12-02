@@ -28,6 +28,7 @@ body {
   font-weight: 400;
   line-height: 1.55;
   position: relative;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: var(--theme-transition);
 }
@@ -40,17 +41,16 @@ body.theme-transitioning *::after {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
 }
 
-/* Granulação Cinematográfica Sutil */
+/* Granulação Cinematográfica Sutil (Otimizada com tile leve para 60fps constantes) */
 .film-grain {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  contain: strict;
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 .container {
@@ -166,7 +166,7 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(43, 25, 35, 0.12);
 }
@@ -380,7 +380,7 @@ button {
   justify-content: center;
   color: var(--text-secondary);
   background: var(--bg-card);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
   position: relative;
 }
 
@@ -658,7 +658,8 @@ button {
   will-change: transform;
 }
 
-/* 1. Iluminação Ambiente Suave / Glow Atmosférico Difuso (Camada 3 — Decorativo Existente) */
+/* 1. Iluminação Ambiente Suave / Glow Atmosférico Difuso (Camada 3 — Decorativo Existente)
+   Gradiente radial multi-paradas sem filter: blur pesado para máxima fluidez durante o scroll */
 .ref-hero-portal-glow {
   --hero-glow-y: 0px;
   --hero-glow-scale: 1;
@@ -666,30 +667,31 @@ button {
   top: 50%;
   left: 50%;
   transform: translate3d(-50%, calc(-50% + var(--hero-glow-y)), 0) scale(var(--hero-glow-scale));
-  width: 110%;
-  height: 108%;
-  border-radius: 40px;
+  width: 138%;
+  height: 130%;
+  border-radius: 50%;
   background: radial-gradient(
-    ellipse at 50% 45%, 
-    rgba(193, 139, 157, 0.28) 0%, 
-    rgba(150, 100, 119, 0.14) 45%, 
-    transparent 72%
+    ellipse at 50% 48%,
+    rgba(193, 139, 157, 0.28) 0%,
+    rgba(193, 139, 157, 0.17) 26%,
+    rgba(150, 100, 119, 0.09) 48%,
+    rgba(150, 100, 119, 0.025) 64%,
+    transparent 76%
   );
-  filter: blur(36px);
   pointer-events: none;
   z-index: 0;
-  transition: opacity 0.4s ease, filter 0.4s ease;
   will-change: transform;
 }
 
 [data-theme="dark"] .ref-hero-portal-glow {
   background: radial-gradient(
-    ellipse at 50% 45%, 
-    rgba(168, 90, 117, 0.35) 0%, 
-    rgba(98, 45, 69, 0.22) 50%, 
-    transparent 76%
+    ellipse at 50% 48%,
+    rgba(168, 90, 117, 0.34) 0%,
+    rgba(150, 100, 119, 0.22) 28%,
+    rgba(98, 45, 69, 0.12) 50%,
+    rgba(42, 14, 24, 0.04) 66%,
+    transparent 78%
   );
-  filter: blur(44px);
 }
 
 /* 2. Moldura Principal Refinada — Formato Editorial com Curvatura Elegante */
@@ -711,7 +713,6 @@ button {
     inset 0 1px 0 rgba(255, 255, 255, 0.15),
     inset 0 0 0 1px rgba(193, 139, 157, 0.12);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.4s ease;
-  will-change: transform;
 }
 
 [data-theme="dark"] .ref-hero-portal-frame {
@@ -760,7 +761,6 @@ button {
   display: block;
   transform: scale(1);
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
 }
 
 .ref-hero-keyart-portal:hover .ref-hero-portal-img {
@@ -809,6 +809,11 @@ button {
   font-weight: 800;
   letter-spacing: 0.18em;
   color: var(--text-inverse-muted);
+  will-change: transform;
+}
+
+.ref-marquee-strip.is-paused .ref-marquee-inner {
+  animation-play-state: paused;
 }
 
 .ref-bullet {
@@ -816,8 +821,8 @@ button {
 }
 
 @keyframes marqueeRoll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 /* ==========================================================================
@@ -827,7 +832,7 @@ button {
   background: linear-gradient(180deg, var(--bg-section-pink) 0%, var(--bg-section-pink-deep) 100%);
   color: #FFFFFF;
   position: relative;
-  padding: var(--space-3xl) 0 calc(var(--space-3xl) + 60px);
+  padding: clamp(2.25rem, 5vh, var(--space-3xl)) 0;
   overflow: hidden;
   transition: var(--theme-transition);
 }
@@ -983,17 +988,17 @@ button {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-md);
   padding: 10px var(--space-md);
-  backdrop-filter: blur(6px);
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .pink-topic-item:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translate3d(4px, 0, 0);
 }
 
 .pink-topic-num {
@@ -1235,7 +1240,7 @@ button {
    ========================================================================== */
 .section-investigation-phone {
   background-color: var(--bg-section-light);
-  padding: var(--space-3xl) 0;
+  padding: clamp(2.25rem, 5vh, var(--space-3xl)) 0;
   position: relative;
   transition: var(--theme-transition);
 }
@@ -1310,7 +1315,7 @@ button {
   border-radius: var(--radius-md);
   padding: var(--space-sm);
   box-shadow: var(--shadow-sticker);
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
   cursor: pointer;
   align-items: center;
 }
@@ -1540,15 +1545,17 @@ button {
 }
 
 .phone-callout--top {
-  top: 14%;
-  left: -15px;
-  transform: rotate(-5deg);
+  top: -14px;
+  left: -12px;
+  transform: rotate(-4deg);
+  z-index: 4;
 }
 
 .phone-callout--bottom {
-  bottom: 6%;
-  right: -15px;
-  transform: rotate(4deg);
+  bottom: -10px;
+  right: -12px;
+  transform: rotate(3deg);
+  z-index: 4;
 }
 
 /* ==========================================================================
@@ -1570,11 +1577,14 @@ button {
   height: 25px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath d='M0,0 Q100,28 200,6 Q300,30 400,10 Q500,28 600,8 Q700,30 800,12 Q900,28 1000,6 Q1100,30 1200,0 L1200,30 L0,30 Z' fill='%23A06D80'/%3E%3C/svg%3E");
   background-size: 100% 100%;
+  filter: drop-shadow(0 -6px 12px rgba(43, 25, 35, 0.14));
+  pointer-events: none;
   transition: var(--theme-transition);
 }
 
 [data-theme="dark"] .torn-paper-edge {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath d='M0,0 Q100,28 200,6 Q300,30 400,10 Q500,28 600,8 Q700,30 800,12 Q900,28 1000,6 Q1100,30 1200,0 L1200,30 L0,30 Z' fill='%23341D2B'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 -8px 16px rgba(0, 0, 0, 0.45));
 }
 
 .evidence-top-avatars {
@@ -1643,7 +1653,7 @@ button {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
   border: 1px solid var(--border-subtle);
 }
 
@@ -2194,6 +2204,8 @@ button {
 @media (max-width: 768px) {
   :root { --header-height: 64px; }
   .mobile-toggle { display: inline-flex; }
+  .container { padding: 0 var(--space-md); }
+  .nav-container { gap: var(--space-xs); }
   
   .nav-menu {
     position: fixed;
@@ -2223,10 +2235,21 @@ button {
   .ref-hero-portal-frame { border-radius: 48px 48px 20px 20px; }
   .ref-hero-portal-img { object-position: center 8%; }
   .phone-callout-tag { display: none; }
+  .film-grain { display: none; }
 }
 
 @media (max-width: 480px) {
+  .container { padding: 0 14px; }
   .section-hero-ref { padding: var(--space-lg) var(--space-sm); }
+
+  /* Header Mobile: garante visibilidade confortável de todos os controles sem cortes laterais */
+  .brand-crest { width: 30px; height: 30px; }
+  .brand-crest svg { width: 15px; height: 15px; }
+  .brand-title { font-size: 0.86rem; letter-spacing: 0.02em; }
+  .nav-actions { gap: 5px; }
+  .btn-icon-toggle,
+  .mobile-toggle { width: 32px; height: 32px; }
+  .btn-icon-toggle svg { width: 14px; height: 14px; }
   
   /* Hero Key Art em Telas Pequenas */
   .ref-hero-visual-col { max-width: 290px; margin: 0 auto; }
@@ -2267,72 +2290,42 @@ body.reduce-motion .ref-hero-portal-media {
 }
 
 /* ==========================================================================
-   TRANSIÇÃO EDITORIAL DE EMPILHAMENTO DE SEÇÕES (STACKING PANELS — S/C LABS)
-   As seções deslizam sobrepondo-se mutuamente no scroll (curtain reveal).
+   FLUXO VERTICAL CONTÍNUO — PÁGINA ÚNICA EDITORIAL
+   Todas as seções seguem o fluxo natural do documento, sem empilhamento ou
+   sobreposição artificial. scroll-margin-top evita que o header fixo cubra
+   o título da seção ao navegar pelas âncoras.
    ========================================================================== */
 #main-content {
   position: relative;
   width: 100%;
 }
 
-/* Regra mestre de sobreposição para as seções principais */
-.section-hero-ref,
-.section-pink-showcase,
-.section-overlap-panel-wrapper,
-.section-investigation-phone,
-.section-pink-evidence,
-.section-play-final {
-  position: sticky;
-  top: var(--header-height, 68px);
-  min-height: calc(100vh - var(--header-height, 68px));
-  box-sizing: border-box;
-  background-clip: padding-box;
-}
-
-/* Sombra de lâmina profunda e corte nítido estilo S/C Aesthetic Labs */
-.section-pink-showcase,
-.section-overlap-panel-wrapper,
-.section-investigation-phone,
-.section-pink-evidence,
-.section-play-final {
-  box-shadow: 0 -25px 55px rgba(0, 0, 0, 0.75), 0 -1px 0 rgba(255, 255, 255, 0.12);
-}
-
-/* Z-Index progressivo para garantir a ordem de sobreposição perfeita */
-.section-hero-ref {
-  z-index: 1;
-}
-
-.ref-marquee-strip {
+#main-content > section[id] {
   position: relative;
-  z-index: 2;
-}
-
-.section-pink-showcase {
-  z-index: 3;
+  scroll-margin-top: var(--header-height, 68px);
 }
 
 .section-overlap-panel-wrapper {
-  z-index: 4;
-  margin-top: 0 !important;
-  padding-top: var(--space-2xl);
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: clamp(2.5rem, 6vh, var(--space-3xl)) 0;
+  background-color: var(--bg-card-subtle);
+  transition: var(--theme-transition);
 }
 
-.section-investigation-phone {
-  z-index: 5;
+[data-theme="dark"] .section-overlap-panel-wrapper {
+  background-color: #1C1219;
 }
 
 .section-pink-evidence {
-  z-index: 6;
+  padding: clamp(3rem, 6vh, var(--space-4xl)) 0 clamp(2.5rem, 5vh, var(--space-3xl));
 }
 
 .section-play-final {
-  z-index: 7;
+  padding: clamp(2.5rem, 6vh, var(--space-3xl)) 0;
 }
 
 .site-footer {
   position: relative;
-  z-index: 8;
-  box-shadow: 0 -25px 55px rgba(0, 0, 0, 0.85);
 }
 

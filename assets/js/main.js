@@ -8,16 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeManager();
   initCinemaPreloader();
   initHeroInteractiveGradient();
-  initHeaderScroll();
   initMobileMenu();
-  initNavigationScroll();
-  initScrollSpy();
   initScrollReveal();
   initModals();
   initAudioToggle();
   initReducedMotion();
   initKeyboardAccessibility();
-  initParallaxEffects();
+  initScrollSystem();
 });
 
 /* ==========================================================================
@@ -257,32 +254,7 @@ function initCinemaPreloader() {
 }
 
 /* ==========================================================================
-   2. HEADER & NAVEGAÇÃO
-   ========================================================================== */
-function initHeaderScroll() {
-  const header = document.querySelector(".site-header");
-  if (!header) return;
-
-  let lastScrollY = window.scrollY;
-
-  const onScroll = () => {
-    const currentY = window.scrollY;
-
-    if (currentY > 40) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
-    }
-
-    lastScrollY = currentY;
-  };
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-}
-
-/* ==========================================================================
-   3. MENU MOBILE ACESSÍVEL
+   2. MENU MOBILE ACESSÍVEL
    ========================================================================== */
 function initMobileMenu() {
   const toggleBtn = document.getElementById("mobile-menu-toggle");
@@ -325,65 +297,7 @@ function initMobileMenu() {
 }
 
 /* ==========================================================================
-   4. ROLAGEM SUAVE COM OFFSET
-   ========================================================================== */
-function initNavigationScroll() {
-  const links = document.querySelectorAll('a[href^="#"]');
-
-  links.forEach(link => {
-    link.addEventListener("click", (e) => {
-      const targetId = link.getAttribute("href");
-      if (targetId === "#") return;
-
-      const targetEl = document.querySelector(targetId);
-      if (!targetEl) return;
-
-      e.preventDefault();
-      const headerHeight = document.querySelector(".site-header")?.offsetHeight || 80;
-      const targetPos = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight;
-
-      window.scrollTo({
-        top: targetPos,
-        behavior: "smooth"
-      });
-    });
-  });
-}
-
-/* ==========================================================================
-   5. SCROLLSPY COM INDICADOR ATIVO
-   ========================================================================== */
-function initScrollSpy() {
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-link");
-
-  if (!sections.length || !navLinks.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute("id");
-        navLinks.forEach(link => {
-          if (link.getAttribute("href") === `#${id}`) {
-            link.classList.add("active");
-            link.setAttribute("aria-current", "page");
-          } else {
-            link.classList.remove("active");
-            link.removeAttribute("aria-current");
-          }
-        });
-      }
-    });
-  }, {
-    rootMargin: "-30% 0px -40% 0px",
-    threshold: 0
-  });
-
-  sections.forEach(sec => observer.observe(sec));
-}
-
-/* ==========================================================================
-   6. SCROLL REVEAL COM STAGGER NATURAL
+   3. SCROLL REVEAL COM STAGGER NATURAL
    ========================================================================== */
 function initScrollReveal() {
   const reveals = document.querySelectorAll(".reveal");
@@ -402,61 +316,123 @@ function initScrollReveal() {
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: "0px 0px -40px 0px"
+    threshold: 0.08,
+    rootMargin: "0px 0px -24px 0px"
   });
 
   reveals.forEach(el => observer.observe(el));
 }
 
 /* ==========================================================================
-   7. PARALLAX MULTICAMADAS NA HERO — INTEGRADO AO STACKING PANELS
-   Quatro camadas com velocidades independentes, desaceleração progressiva na
-   saída da Hero e zero interferência no position: sticky das seções:
-   - Camada 1 (Fundo): .hero-parallax-bg (deslocamento lento + escala suave)
-   - Camada 2 (Imagem Principal): .ref-hero-keyart-portal + .ref-hero-portal-media
-   - Camada 3 (Decorativo Existente): .ref-hero-portal-glow (separação luminosa)
-   - Camada 4 (Textos e Botões): .ref-hero-text-col (movimento mínimo e legível)
+   4. SISTEMA UNIFICADO DE SCROLL CONTÍNUO, NAVEGAÇÃO E PARALLAX DA HERO
+   Um único listener passivo de scroll sincronizado com requestAnimationFrame:
+   - Navegação vertical contínua natural com rolagem suave pelas âncoras
+   - Controla o Parallax multicamadas sutil da Hero
+   - Sincroniza Header (.scrolled) e ScrollSpy com destaque discreto no menu
+   - Pausa o Marquee automaticamente quando fora do viewport
    ========================================================================== */
-function initParallaxEffects() {
+function initScrollSystem() {
+  const header = document.querySelector(".site-header");
+  const mainContent = document.getElementById("main-content");
   const heroSection = document.querySelector(".section-hero-ref");
-  if (!heroSection) return;
-
-  const heroBg = heroSection.querySelector(".hero-parallax-bg");
-  const heroTextCol = heroSection.querySelector(".ref-hero-text-col");
-  const heroPortal = heroSection.querySelector(".ref-hero-keyart-portal");
-  const heroGlow = heroSection.querySelector(".ref-hero-portal-glow");
-  const heroMedia = heroSection.querySelector(".ref-hero-portal-media");
   const marqueeStrip = document.querySelector(".ref-marquee-strip");
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+
+  const heroBg = heroSection ? heroSection.querySelector(".hero-parallax-bg") : null;
+  const heroTextCol = heroSection ? heroSection.querySelector(".ref-hero-text-col") : null;
+  const heroPortal = heroSection ? heroSection.querySelector(".ref-hero-keyart-portal") : null;
+  const heroGlow = heroSection ? heroSection.querySelector(".ref-hero-portal-glow") : null;
+  const heroMedia = heroSection ? heroSection.querySelector(".ref-hero-portal-media") : null;
+
+  const sections = mainContent
+    ? Array.from(mainContent.querySelectorAll("section[id]"))
+    : [];
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
   const isReducedMotion = () =>
     reducedMotionQuery.matches || document.body.classList.contains("reduce-motion");
 
+  let headerHeight = 70;
   let transitionDistance = 800;
   let intensity = 1.0;
   let isMobileViewport = false;
   let targetProgress = 0;
   let currentProgress = 0;
   let rafId = null;
+  let isHeaderScrolled = null;
+  let activeSectionId = null;
+  let sectionFlowList = [];
+  const sectionFlowMap = new Map();
 
   const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
 
-  // Mede a distância exata até a segunda seção cobrir a Hero (Stacking Panels)
-  const measureMetrics = () => {
+  // Mede offsets das seções no fluxo vertical contínuo sem causar reflows durante o scroll
+  const measureLayout = () => {
     const w = window.innerWidth;
+    const vh = window.innerHeight;
+    headerHeight = header ? header.offsetHeight : (w <= 768 ? 64 : 70);
     isMobileViewport = w < 768;
     const isTablet = w >= 768 && w < 1024;
     intensity = isMobileViewport ? 0.28 : (isTablet ? 0.55 : 1.0);
 
-    const heroHeight = heroSection.offsetHeight || window.innerHeight;
-    const tickerHeight = marqueeStrip ? marqueeStrip.offsetHeight : 0;
-    transitionDistance = Math.max(320, heroHeight + tickerHeight);
+    sectionFlowList = [];
+    sectionFlowMap.clear();
+
+    sections.forEach(sec => {
+      const top = sec.id === "inicio"
+        ? 0
+        : Math.max(0, Math.round(sec.getBoundingClientRect().top + window.scrollY - headerHeight));
+      sectionFlowMap.set(sec.id, top);
+      sectionFlowList.push({ id: sec.id, top });
+    });
+
+    if (heroSection) {
+      const heroHeight = heroSection.offsetHeight || vh;
+      const tickerHeight = marqueeStrip ? marqueeStrip.offsetHeight : 0;
+      transitionDistance = Math.max(320, heroHeight + tickerHeight);
+    }
   };
 
-  // Restaura todas as camadas para posição neutra (acessibilidade / repouso)
-  const resetLayers = () => {
+  // Atualiza estado visual do Header apenas quando cruza o limiar (zero escrita redundante)
+  const syncHeaderState = (scrollY) => {
+    if (!header) return;
+    const shouldBeScrolled = scrollY > 40;
+    if (shouldBeScrolled !== isHeaderScrolled) {
+      isHeaderScrolled = shouldBeScrolled;
+      header.classList.toggle("scrolled", shouldBeScrolled);
+    }
+  };
+
+  // ScrollSpy preciso e compatível com seções position: sticky
+  const syncScrollSpy = (scrollY) => {
+    if (!sectionFlowList.length || !navLinks.length) return;
+    const probe = scrollY + Math.min(220, window.innerHeight * 0.3);
+    let currentId = sectionFlowList[0].id;
+
+    for (let i = 0; i < sectionFlowList.length; i++) {
+      if (probe >= sectionFlowList[i].top) {
+        currentId = sectionFlowList[i].id;
+      } else {
+        break;
+      }
+    }
+
+    if (currentId !== activeSectionId) {
+      activeSectionId = currentId;
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute("href") === `#${currentId}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+  };
+
+  // Restaura todas as camadas da Hero para posição neutra (acessibilidade / repouso)
+  const resetHeroLayers = () => {
     if (heroBg) {
       heroBg.style.setProperty("--hero-bg-y", "0px");
       heroBg.style.setProperty("--hero-bg-scale", "1.04");
@@ -479,48 +455,48 @@ function initParallaxEffects() {
     }
   };
 
-  // Aplica os deslocamentos nas 4 camadas com velocidades distintas e desaceleração suave
-  const applyLayers = (progress) => {
-    // Curva ease-out: movimento responsivo no início e desaceleração suave na transição para a Seção 2
+  // Aplica o Parallax nas 4 camadas da Hero com velocidades distintas e desaceleração suave
+  const applyHeroLayers = (progress) => {
+    if (!heroSection) return;
     const eased = 1 - Math.pow(1 - progress, 2.1);
 
-    // CAMADA 1 — FUNDO (mais lento + leve escala para eliminar bordas vazias)
+    // CAMADA 1 — FUNDO (deslocamento lento + escala suave para evitar bordas vazias)
     if (heroBg) {
-      const bgY = (-34 * eased * intensity).toFixed(2);
-      const bgScale = (1.04 + 0.08 * eased * intensity).toFixed(4);
+      const bgY = (-32 * eased * intensity).toFixed(2);
+      const bgScale = (1.04 + 0.06 * eased * intensity).toFixed(4);
       heroBg.style.setProperty("--hero-bg-y", `${bgY}px`);
       heroBg.style.setProperty("--hero-bg-scale", bgScale);
     }
 
-    // CAMADA 2 — IMAGEM PRINCIPAL (moldura e arte interna com velocidades independentes)
+    // CAMADA 2 — IMAGEM PRINCIPAL (moldura e arte interna em velocidades independentes)
     if (heroPortal) {
-      const portalY = (-76 * eased * intensity).toFixed(2);
-      const portalScale = (1 - 0.038 * eased * intensity).toFixed(4);
+      const portalY = (-68 * eased * intensity).toFixed(2);
+      const portalScale = (1 - 0.032 * eased * intensity).toFixed(4);
       heroPortal.style.setProperty("--hero-portal-y", `${portalY}px`);
       heroPortal.style.setProperty("--hero-portal-scale", portalScale);
     }
 
     if (heroMedia) {
-      // Escala segura sincronizada ao deslocamento interno: garante margem de segurança e zero frestas nas bordas da moldura em qualquer tela
+      // Escala segura sincronizada ao deslocamento interno: zero frestas nas bordas da moldura
       const imgScale = (1 + 0.095 * eased * intensity).toFixed(4);
       const imgY = (14 * eased * intensity).toFixed(2);
       heroMedia.style.setProperty("--hero-img-y", `${imgY}px`);
       heroMedia.style.setProperty("--hero-img-scale", imgScale);
     }
 
-    // CAMADA 3 — ELEMENTO DECORATIVO EXISTENTE (aura atmosférica com separação de plano)
+    // CAMADA 3 — ELEMENTO DECORATIVO EXISTENTE (aura atmosférica em plano independente)
     if (heroGlow) {
-      const glowY = (26 * eased * intensity).toFixed(2);
-      const glowScale = (1 + 0.10 * eased * intensity).toFixed(4);
+      const glowY = (22 * eased * intensity).toFixed(2);
+      const glowScale = (1 + 0.08 * eased * intensity).toFixed(4);
       heroGlow.style.setProperty("--hero-glow-y", `${glowY}px`);
       heroGlow.style.setProperty("--hero-glow-scale", glowScale);
     }
 
-    // CAMADA 4 — TEXTOS E BOTÕES (deslocamento mínimo, mantendo máxima legibilidade)
+    // CAMADA 4 — TEXTOS E BOTÕES (deslocamento mínimo, preservando total legibilidade)
     if (heroTextCol) {
-      const textY = (-38 * eased * intensity).toFixed(2);
-      const lateFade = progress > 0.55 ? (progress - 0.55) / 0.45 : 0;
-      const textOpacity = isMobileViewport ? 1 : (1 - 0.12 * lateFade * intensity).toFixed(3);
+      const textY = (-26 * eased * intensity).toFixed(2);
+      const lateFade = progress > 0.6 ? (progress - 0.6) / 0.4 : 0;
+      const textOpacity = isMobileViewport ? 1 : (1 - 0.10 * lateFade * intensity).toFixed(3);
       heroTextCol.style.setProperty("--hero-text-y", `${textY}px`);
       heroTextCol.style.setProperty("--hero-text-opacity", `${textOpacity}`);
     }
@@ -534,39 +510,49 @@ function initParallaxEffects() {
   };
 
   const tick = () => {
-    if (isReducedMotion()) {
-      stopAnimation();
-      resetLayers();
-      return;
-    }
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    syncHeaderState(scrollY);
+    syncScrollSpy(scrollY);
 
-    const diff = targetProgress - currentProgress;
-    if (Math.abs(diff) < 0.0008) {
-      currentProgress = targetProgress;
-      applyLayers(currentProgress);
+    if (!heroSection || isReducedMotion()) {
+      if (heroSection && isReducedMotion()) resetHeroLayers();
       rafId = null;
       return;
     }
 
-    // Interpolação suave para fluidez cinematográfica sem sobrecarregar o scroll
-    currentProgress += diff * 0.18;
-    applyLayers(currentProgress);
-    rafId = window.requestAnimationFrame(tick);
-  };
+    targetProgress = clamp(scrollY / transitionDistance, 0, 1);
+    const diff = targetProgress - currentProgress;
 
-  const updateTargetFromScroll = (immediate = false) => {
-    if (isReducedMotion()) {
-      stopAnimation();
-      resetLayers();
+    if (Math.abs(diff) < 0.0006) {
+      currentProgress = targetProgress;
+      applyHeroLayers(currentProgress);
+      rafId = null;
       return;
     }
 
+    currentProgress += diff * 0.22;
+    applyHeroLayers(currentProgress);
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  const scheduleUpdate = (immediate = false) => {
     const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    syncHeaderState(scrollY);
+    syncScrollSpy(scrollY);
+
+    if (!heroSection) return;
+
+    if (isReducedMotion()) {
+      stopAnimation();
+      resetHeroLayers();
+      return;
+    }
+
     targetProgress = clamp(scrollY / transitionDistance, 0, 1);
 
     if (immediate) {
       currentProgress = targetProgress;
-      applyLayers(currentProgress);
+      applyHeroLayers(currentProgress);
       return;
     }
 
@@ -575,39 +561,88 @@ function initParallaxEffects() {
     }
   };
 
-  const handleScroll = () => updateTargetFromScroll(false);
+  // Navegação por âncora exata mesmo através de painéis sticky (sobe e desce com precisão)
+  const anchorLinks = document.querySelectorAll('a[href^="#"]');
+  anchorLinks.forEach(link => {
+    link.addEventListener("click", (e) => {
+      const targetId = link.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const cleanId = targetId.slice(1);
+      const targetEl = document.getElementById(cleanId);
+      if (!targetEl) return;
 
-  const handleResize = () => {
-    measureMetrics();
-    updateTargetFromScroll(true);
+      e.preventDefault();
+      measureLayout();
+      const targetPos = sectionFlowMap.has(cleanId)
+        ? sectionFlowMap.get(cleanId)
+        : Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerHeight);
+
+      window.scrollTo({
+        top: targetPos,
+        behavior: "smooth"
+      });
+    });
+  });
+
+  // Pausa a animação do Marquee quando fora da área visível para economizar GPU
+  let marqueeObserver = null;
+  if (marqueeStrip && "IntersectionObserver" in window) {
+    marqueeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        marqueeStrip.classList.toggle("is-paused", !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    marqueeObserver.observe(marqueeStrip);
+  }
+
+  // Observa redimensionamentos de conteúdo (ex: carregamento de fontes/imagens)
+  let resizeObserver = null;
+  let resizeTimer = null;
+  const handleLayoutChange = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      measureLayout();
+      scheduleUpdate(true);
+    }, 60);
   };
+
+  if ("ResizeObserver" in window && sections.length) {
+    resizeObserver = new ResizeObserver(handleLayoutChange);
+    sections.forEach(sec => resizeObserver.observe(sec));
+  }
+
+  const handleScroll = () => scheduleUpdate(false);
 
   const handleReducedMotionChange = () => {
     if (isReducedMotion()) {
       stopAnimation();
-      resetLayers();
+      resetHeroLayers();
     } else {
-      measureMetrics();
-      updateTargetFromScroll(true);
+      measureLayout();
+      scheduleUpdate(true);
     }
   };
 
-  // Inicialização única dos listeners necessários
-  measureMetrics();
-  updateTargetFromScroll(true);
+  // Inicialização única
+  measureLayout();
+  scheduleUpdate(true);
 
   window.addEventListener("scroll", handleScroll, { passive: true });
-  window.addEventListener("resize", handleResize, { passive: true });
+  window.addEventListener("resize", handleLayoutChange, { passive: true });
+  window.addEventListener("load", handleLayoutChange, { once: true });
   window.addEventListener("rm:reduced-motion-change", handleReducedMotionChange);
   if (reducedMotionQuery.addEventListener) {
     reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
   }
 
-  // Limpeza garantida de listeners e animações ao descarregar a página
+  // Limpeza garantida de listeners, observadores e animações ao descarregar a página
   const cleanup = () => {
     stopAnimation();
+    clearTimeout(resizeTimer);
+    if (marqueeObserver) marqueeObserver.disconnect();
+    if (resizeObserver) resizeObserver.disconnect();
     window.removeEventListener("scroll", handleScroll);
-    window.removeEventListener("resize", handleResize);
+    window.removeEventListener("resize", handleLayoutChange);
     window.removeEventListener("rm:reduced-motion-change", handleReducedMotionChange);
     if (reducedMotionQuery.removeEventListener) {
       reducedMotionQuery.removeEventListener("change", handleReducedMotionChange);
@@ -836,32 +871,38 @@ function initHeroInteractiveGradient() {
   const lerp = (start, end, factor) => start + (end - start) * factor;
 
   const updateGradient = () => {
-    // Fator de suavização: mais rápido ao seguir o cursor, mais sutil ao retornar
-    const factor = isHovered ? 0.075 : 0.045;
+    if (document.body.classList.contains("reduce-motion")) {
+      rafId = null;
+      return;
+    }
+
+    const factor = isHovered ? 0.08 : 0.05;
     currentX = lerp(currentX, targetX, factor);
     currentY = lerp(currentY, targetY, factor);
 
+    const diff = Math.abs(currentX - targetX) + Math.abs(currentY - targetY);
+    if (diff <= 0.05) {
+      currentX = targetX;
+      currentY = targetY;
+      heroSection.style.setProperty("--mouse-x", `${currentX.toFixed(2)}%`);
+      heroSection.style.setProperty("--mouse-y", `${currentY.toFixed(2)}%`);
+      rafId = null;
+      return;
+    }
+
     heroSection.style.setProperty("--mouse-x", `${currentX.toFixed(2)}%`);
     heroSection.style.setProperty("--mouse-y", `${currentY.toFixed(2)}%`);
-
-    // Continua o loop enquanto houver diferença perceptível ou enquanto o mouse estiver sobre a seção
-    const diff = Math.abs(currentX - targetX) + Math.abs(currentY - targetY);
-    if (isHovered || diff > 0.05) {
-      rafId = requestAnimationFrame(updateGradient);
-    } else {
-      rafId = null;
-    }
+    rafId = requestAnimationFrame(updateGradient);
   };
 
-  heroSection.addEventListener("mousemove", (e) => {
+  const onMouseMove = (e) => {
+    if (document.body.classList.contains("reduce-motion")) return;
     const rect = heroSection.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
 
-    // Converte a posição do cursor em porcentagem dentro da Hero
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
 
-    // Limita levemente para manter a iluminação com alcance orgânico
     targetX = Math.max(10, Math.min(90, x));
     targetY = Math.max(10, Math.min(90, y));
     isHovered = true;
@@ -869,16 +910,24 @@ function initHeroInteractiveGradient() {
     if (!rafId) {
       rafId = requestAnimationFrame(updateGradient);
     }
-  });
+  };
 
-  heroSection.addEventListener("mouseleave", () => {
-    // Retorno suave à iluminação ambiente de repouso
+  const onMouseLeave = () => {
     targetX = 50;
     targetY = 45;
     isHovered = false;
 
-    if (!rafId) {
+    if (!rafId && !document.body.classList.contains("reduce-motion")) {
       rafId = requestAnimationFrame(updateGradient);
     }
-  });
+  };
+
+  heroSection.addEventListener("mousemove", onMouseMove, { passive: true });
+  heroSection.addEventListener("mouseleave", onMouseLeave, { passive: true });
+
+  window.addEventListener("pagehide", () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    heroSection.removeEventListener("mousemove", onMouseMove);
+    heroSection.removeEventListener("mouseleave", onMouseLeave);
+  }, { once: true });
 }
