@@ -165,58 +165,82 @@
   <main id="main-content">
 
     <!-- ==========================================================================
-         SEÇÃO 1 — HERO SECTION (ORGANIZADA, TEXTOS CONCISOS, COMPOSIÇÃO EDITORIAL)
+         SEÇÃO 1 — HERO SECTION (SPLIT EDITORIAL COM REBECCA CENTRALIZADA)
          ========================================================================== -->
     <section class="section-hero-ref" id="inicio">
-      <!-- Camada 1 (Parallax Fundo): Elemento interno dedicado para preservar position: sticky do Stacking Panels -->
       <div class="hero-parallax-bg" aria-hidden="true"></div>
 
-      <div class="container ref-hero-grid">
-        
-        <!-- Coluna Esquerda: Texto Conciso e Tipografia Equilibrada -->
-        <div class="ref-hero-text-col">
-          
-          <div class="ref-lead-tag">
+      <div class="container hero-split-shell">
+        <!-- Painel Esquerdo (Bordô / Vinho Profundo): Título, CTA e Indicadores -->
+        <div class="hero-split-left">
+          <div class="ref-lead-tag hero-split-tag">
             <span>Dossiê Escolar</span>
             <span class="ref-tag-pill">Saint Claire</span>
           </div>
 
-          <h1 class="ref-hero-title">
+          <h1 class="ref-hero-title hero-split-title">
             O segredo de <br>
             <span class="ref-title-box">Saint Claire</span>
           </h1>
 
-          <p class="ref-headline-banner">
-            O silêncio <span class="ref-highlight-dark">oculta</span> o destino de <span class="ref-highlight-pink">Melissa</span>.
-          </p>
-
-          <p class="ref-hero-desc">
-            Rebecca acorda três semanas no passado. Entre boatos anônimos e alianças frágeis, cada escolha pode romper o ciclo antes do desfecho.
-          </p>
-
           <div class="ref-hero-action-row">
-            <a href="#sobre" class="ref-btn-pill ref-btn-pill--dark">
+            <a href="#sobre" class="ref-btn-pill hero-split-cta">
               <span>Investigar o Enigma</span>
               <span class="ref-btn-icon">✦</span>
             </a>
           </div>
 
-          <span class="ref-hero-footnote">(Você tem 3 semanas para intervir)</span>
-
-        </div>
-
-        <!-- Coluna Direita: Imagem Principal Única em Moldura Orgânica Elegante -->
-        <div class="ref-hero-visual-col" id="hero-showcase">
-          <div class="ref-hero-keyart-portal">
-            <div class="hero-editorial-frame">
-              <img src="assets/images/characters/six_characters_hero.png"
-                   alt="As seis alunas e protagonistas da Academia Saint Claire reunidas em Rebecca's Mystery"
-                   class="hero-editorial-img"
-                   loading="eager">
+          <div class="hero-split-stats">
+            <div class="hero-stat-card">
+              <span class="hero-stat-label">Prazo Crítico</span>
+              <strong class="hero-stat-value">3 Semanas</strong>
+            </div>
+            <div class="hero-stat-card">
+              <span class="hero-stat-label">Turma 3º B</span>
+              <strong class="hero-stat-value">6 Alunas</strong>
             </div>
           </div>
         </div>
 
+        <!-- Painel Direito (Creme Rosado / Superfície Editorial): Narrativa e Citação -->
+        <div class="hero-split-right">
+          <div class="hero-right-badge">Arquivo SC-104</div>
+
+          <p class="ref-headline-banner hero-split-headline">
+            O silêncio <span class="ref-highlight-dark">oculta</span> o destino de <span class="ref-highlight-pink">Melissa</span>.
+          </p>
+
+          <p class="ref-hero-desc hero-split-desc">
+            Rebecca acorda três semanas no passado. Entre boatos anônimos e alianças frágeis, cada escolha pode romper o ciclo antes do desfecho.
+          </p>
+
+          <ul class="hero-split-bullets">
+            <li>Boatos anônimos.</li>
+            <li>Alianças frágeis.</li>
+            <li>Escolhas decisivas.</li>
+          </ul>
+
+          <div class="hero-quote-card">
+            <div class="hero-quote-author">
+              <img src="assets/images/characters/rebecca_oficial.png" alt="Rebecca" class="hero-quote-avatar">
+              <div>
+                <strong>Rebecca</strong>
+                <span>Turma 3º B &bull; Saint Claire</span>
+              </div>
+            </div>
+            <p class="hero-quote-text">“Você tem 3 semanas para intervir antes do desfecho.”</p>
+          </div>
+        </div>
+
+        <!-- Personagem Central (Rebecca) Sobrepondo a Divisão -->
+        <div class="ref-hero-visual-col hero-split-center" id="hero-showcase">
+          <div class="ref-hero-keyart-portal hero-rebecca-portal">
+            <img src="assets/images/characters/rebecca_cutout.png"
+                 alt="Rebecca — Figura central de Rebecca's Mystery"
+                 class="hero-rebecca-cutout"
+                 loading="eager">
+          </div>
+        </div>
       </div>
 
     </section>
