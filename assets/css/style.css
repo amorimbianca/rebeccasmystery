@@ -712,11 +712,15 @@ button {
   pointer-events: none;
 }
 
-.hero-rebecca-portal {
+.ref-hero-keyart-portal.hero-rebecca-portal {
   --hero-portal-y: 0px;
   --hero-portal-scale: 1;
   width: 100%;
+  max-width: none;
   height: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   transform: translate3d(0, var(--hero-portal-y), 0) scale(var(--hero-portal-scale));
   transform-origin: center bottom;
   will-change: transform;
@@ -2367,18 +2371,7 @@ button {
     padding: var(--space-2xl) var(--space-lg) var(--space-lg);
   }
   .ref-hero-visual-col.hero-split-center {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: 100%;
-    max-width: 260px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-  }
-  .hero-rebecca-portal {
-    width: 260px;
+    display: none;
   }
   .hero-split-right {
     border-radius: 0;
