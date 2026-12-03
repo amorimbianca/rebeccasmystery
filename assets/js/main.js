@@ -693,9 +693,9 @@ function initAudioToggle() {
   const audioBtn = document.getElementById("audio-toggle-btn");
   if (!audioBtn) return;
 
-  audioBtn.addEventListener("click", () => {
-    if (!window.ambientSound) return;
-    const isPlaying = window.ambientSound.toggle();
+  let userMuted = false;
+
+  const syncAudioUI = (isPlaying) => {
     if (isPlaying) {
       audioBtn.classList.add("active");
       audioBtn.setAttribute("aria-label", "Silenciar trilha ambiente");
@@ -705,7 +705,24 @@ function initAudioToggle() {
       audioBtn.setAttribute("aria-label", "Tocar trilha atmosférica da Saint Claire");
       audioBtn.title = "Tocar trilha atmosférica";
     }
+  };
+
+  // Clique normal no botão alterna o som imediatamente
+  audioBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!window.ambientSound) return;
+    const isPlaying = window.ambientSound.toggle();
+    userMuted = !isPlaying;
+    syncAudioUI(isPlaying);
   });
+
+  // Ativa o som automaticamente no primeiro clique do usuário na página
+  const autoStartOnInteraction = () => {
+    if (userMuted || !window.ambientSound || window.ambientSound.isPlaying) return;
+    window.ambientSound.start();
+    syncAudioUI(true);
+  };
+  document.addEventListener("click", autoStartOnInteraction, { once: true });
 }
 
 /* ==========================================================================

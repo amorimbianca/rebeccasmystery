@@ -140,17 +140,10 @@
           </svg>
         </button>
 
-        <button type="button" class="btn-icon-toggle" id="audio-toggle-btn" aria-label="Alternar trilha atmosférica" title="Trilha sonora">
+        <button type="button" class="btn-icon-toggle" id="audio-toggle-btn" aria-label="Tocar trilha atmosférica da Saint Claire" title="Trilha sonora">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          </svg>
-        </button>
-
-        <button type="button" class="btn-icon-toggle" id="motion-toggle-btn" aria-label="Alternar animações reduzidas" title="Reduzir movimento">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
           </svg>
         </button>
 
@@ -165,51 +158,77 @@
   <main id="main-content">
 
     <!-- ==========================================================================
-         SEÇÃO 1 — HERO SECTION (SPLIT EDITORIAL COM REBECCA CENTRALIZADA)
+         SEÇÃO 1 — HERO ORGÂNICA ORBITAL (ESTILO EDITORIAL CONTÍNUO)
          ========================================================================== -->
-    <section class="section-hero-ref" id="inicio">
+    <section class="section-hero-ref section-hero-orbital" id="inicio">
       <div class="hero-parallax-bg" aria-hidden="true"></div>
+      <div class="hero-orbital-aura" aria-hidden="true"></div>
 
-      <div class="hero-split-shell">
-        <!-- Painel Esquerdo (Bordô / Vinho Profundo): Título e CTA -->
-        <div class="hero-split-left">
-          <div class="ref-lead-tag hero-split-tag">
+      <div class="hero-orbital-shell">
+        <!-- Bloco Editorial Centralizado no Topo -->
+        <div class="hero-orbital-header">
+          <div class="hero-orbital-pill">
             <span>Dossiê Escolar</span>
-            <span class="ref-tag-pill">Saint Claire</span>
+            <span class="hero-orbital-dot">&bull;</span>
+            <span>Academia Saint Claire</span>
           </div>
 
-          <h1 class="ref-hero-title hero-split-title">
+          <h1 class="hero-orbital-title">
             O segredo de <br>
-            <span class="ref-title-box">Saint Claire</span>
+            <span class="hero-orbital-accent">Saint Claire</span>
           </h1>
 
-          <div class="ref-hero-action-row">
-            <a href="#sobre" class="ref-btn-pill hero-split-cta">
+          <p class="hero-orbital-subtitle">
+            Rebecca acorda três semanas no passado. Entre boatos anônimos e alianças frágeis, cada escolha pode romper o ciclo antes do desfecho.
+          </p>
+
+          <div class="hero-orbital-actions">
+            <a href="#sobre" class="ref-btn-pill hero-orbital-cta-primary">
               <span>Investigar o Enigma</span>
               <span class="ref-btn-icon">✦</span>
+            </a>
+            <a href="#dossie-secreto" class="ref-btn-pill hero-orbital-cta-secondary">
+              <span>Abrir Dossiê</span>
             </a>
           </div>
         </div>
 
-        <!-- Painel Direito (Creme Rosado / Superfície Editorial): Narrativa e Citação -->
-        <div class="hero-split-right">
-          <div class="hero-right-badge">Arquivo SC-104</div>
+        <!-- Palco Orgânico Inferior: Rebecca + Fragmentos Orbitais -->
+        <div class="hero-orbital-stage" id="hero-showcase">
+          <!-- Linhas Orbitais Sutis Conectando os Fragmentos -->
+          <svg class="hero-orbital-arcs" viewBox="0 0 1100 420" fill="none" aria-hidden="true">
+            <path d="M 140 90 Q 340 240 550 220 T 960 110" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.32" />
+            <path d="M 190 310 Q 410 180 550 260 T 910 300" stroke="currentColor" stroke-width="1" opacity="0.22" />
+          </svg>
 
-          <p class="ref-headline-banner hero-split-headline">
-            O silêncio <span class="ref-highlight-dark">oculta</span> o destino de <span class="ref-highlight-pink">Melissa</span>.
-          </p>
+          <!-- Fragmento Orbital Superior Esquerdo -->
+          <div class="orbit-card orbit-card--tl">
+            <span class="orbit-card-tag">Arquivo SC-104</span>
+            <p class="orbit-card-text">O silêncio <strong>oculta</strong> o destino de <strong>Melissa</strong>.</p>
+          </div>
 
-          <p class="ref-hero-desc hero-split-desc">
-            Rebecca acorda três semanas no passado. Entre boatos anônimos e alianças frágeis, cada escolha pode romper o ciclo antes do desfecho.
-          </p>
+          <!-- Fragmento Orbital Inferior Esquerdo -->
+          <div class="orbit-card orbit-card--bl">
+            <span class="orbit-card-tag">Prazo Crítico</span>
+            <p class="orbit-card-text"><strong>3 semanas</strong> para intervir antes do desfecho.</p>
+          </div>
 
-          <ul class="hero-split-bullets">
-            <li>Boatos anônimos.</li>
-            <li>Alianças frágeis.</li>
-            <li>Escolhas decisivas.</li>
-          </ul>
+          <!-- Personagem Central (Rebecca Alta Resolução) Emergindo da Base -->
+          <div class="hero-orbital-character">
+            <img src="assets/images/characters/rebecca_cutout.png"
+                 alt="Rebecca — Figura central de Rebecca's Mystery"
+                 class="hero-orbital-rebecca"
+                 loading="eager">
+          </div>
 
-          <div class="hero-quote-card">
+          <!-- Fragmento Orbital Superior Direito -->
+          <div class="orbit-card orbit-card--tr">
+            <span class="orbit-card-tag">Turma 3º B</span>
+            <p class="orbit-card-text">Boatos anônimos, alianças frágeis e escolhas decisivas.</p>
+          </div>
+
+          <!-- Fragmento Orbital Inferior Direito (Citação da Rebecca) -->
+          <div class="orbit-card orbit-card--br orbit-card--quote">
             <div class="hero-quote-author">
               <img src="assets/images/characters/rebecca_oficial.png" alt="Rebecca" class="hero-quote-avatar">
               <div>
@@ -220,18 +239,7 @@
             <p class="hero-quote-text">“Você tem 3 semanas para intervir antes do desfecho.”</p>
           </div>
         </div>
-
-        <!-- Personagem Central (Rebecca) Sobrepondo a Divisão -->
-        <div class="ref-hero-visual-col hero-split-center" id="hero-showcase">
-          <div class="ref-hero-keyart-portal hero-rebecca-portal">
-            <img src="assets/images/characters/rebecca_cutout.png"
-                 alt="Rebecca — Figura central de Rebecca's Mystery"
-                 class="hero-rebecca-cutout"
-                 loading="eager">
-          </div>
-        </div>
       </div>
-
     </section>
 
     <!-- Faixa Marquee / Ticker Editorial Separada Fora da Hero Section -->
