@@ -483,9 +483,9 @@ button {
   min-height: calc(100vh - var(--header-height) - var(--ticker-height));
   min-height: calc(100svh - var(--header-height) - var(--ticker-height));
   margin-top: var(--header-height);
-  padding: var(--space-md) var(--space-lg);
+  padding: 0;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   overflow: hidden;
   box-sizing: border-box;
@@ -540,7 +540,7 @@ button {
 }
 
 /* ==========================================================================
-   HERO SPLIT EDITORIAL (REFERÊNCIA COM REBECCA CENTRALIZADA)
+   HERO SPLIT EDITORIAL FULL-BLEED (REBECCA CENTRALIZADA)
    ========================================================================== */
 .hero-split-shell {
   position: relative;
@@ -548,20 +548,20 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
-  max-width: 1200px;
+  max-width: none;
   width: 100%;
-  min-height: 540px;
-  margin: 0 auto;
-  border-radius: var(--radius-xl);
+  min-height: calc(100vh - var(--header-height) - var(--ticker-height));
+  min-height: calc(100svh - var(--header-height) - var(--ticker-height));
+  margin: 0;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--border-medium);
-  box-shadow: var(--shadow-panel-dark);
+  border: none;
+  box-shadow: none;
   background: linear-gradient(135deg, #22131C 0%, #4A2033 52%, #7E3E58 100%);
 }
 
 [data-theme="dark"] .hero-split-shell {
   background: linear-gradient(135deg, #1A0E15 0%, #3A192A 55%, #622D45 100%);
-  border-color: rgba(210, 166, 180, 0.28);
 }
 
 .hero-split-left {
@@ -571,7 +571,7 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.75rem, 3.5vw, 3rem);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(10.5rem, 15vw, 14rem) clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 6vw, 6.5rem);
   color: #F7F0EF;
 }
 
@@ -587,8 +587,8 @@ button {
 
 .hero-split-left .hero-split-title {
   color: #FFFFFF;
-  font-size: clamp(2.3rem, 3.9vw, 3.4rem);
-  margin: 10px 0 22px;
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  margin: 10px 0 24px;
 }
 
 .hero-split-title .ref-title-box {
@@ -609,52 +609,13 @@ button {
   transform: translateY(-2px);
 }
 
-.hero-split-stats {
-  display: flex;
-  gap: 12px;
-  margin-top: 28px;
-  flex-wrap: wrap;
-}
-
-.hero-stat-card {
-  background: rgba(247, 240, 239, 0.96);
-  color: #2B1923;
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  min-width: 128px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-}
-
-[data-theme="dark"] .hero-stat-card {
-  background: rgba(46, 30, 41, 0.92);
-  color: #F7F0EF;
-  border: 1px solid rgba(210, 166, 180, 0.28);
-}
-
-.hero-stat-label {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-pink-vibrant);
-  margin-bottom: 4px;
-}
-
-.hero-stat-value {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 900;
-  line-height: 1.1;
-}
-
 .hero-split-right {
   position: relative;
   z-index: 2;
   background: var(--bg-card);
   color: var(--text-primary);
-  border-radius: var(--radius-xl) 0 0 0;
-  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.75rem, 3vw, 2.75rem) clamp(2rem, 4vw, 3.25rem) clamp(7.5rem, 11vw, 9.5rem);
+  border-radius: 0;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 6vw, 6.5rem) clamp(2.5rem, 5vw, 4rem) clamp(10.5rem, 15vw, 14rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -743,10 +704,10 @@ button {
 /* Rebecca Centralizada Sobrepondo a Divisão */
 .ref-hero-visual-col.hero-split-center {
   position: absolute;
-  left: 46%;
+  left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: 280px;
+  width: clamp(270px, 22vw, 350px);
   z-index: 4;
   pointer-events: none;
 }
@@ -754,7 +715,7 @@ button {
 .hero-rebecca-portal {
   --hero-portal-y: 0px;
   --hero-portal-scale: 1;
-  width: 280px;
+  width: 100%;
   height: auto;
   transform: translate3d(0, var(--hero-portal-y), 0) scale(var(--hero-portal-scale));
   transform-origin: center bottom;
@@ -2394,34 +2355,34 @@ button {
   .section-hero-ref {
     min-height: auto;
     margin-top: var(--header-height);
-    padding: var(--space-xl) var(--space-md);
+    padding: 0;
   }
   .hero-split-shell {
     grid-template-columns: 1fr;
+    min-height: auto;
   }
   .hero-split-left {
     align-items: center;
     text-align: center;
-    padding: var(--space-xl) var(--space-lg);
+    padding: var(--space-2xl) var(--space-lg) var(--space-lg);
   }
-  .hero-split-stats {
-    justify-content: center;
-  }
-  .hero-split-center {
+  .ref-hero-visual-col.hero-split-center {
     position: relative;
     left: auto;
     bottom: auto;
     transform: none;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
     display: flex;
     justify-content: center;
-    margin-top: -12px;
   }
   .hero-rebecca-portal {
     width: 260px;
   }
   .hero-split-right {
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    padding: var(--space-xl) var(--space-lg);
+    border-radius: 0;
+    padding: var(--space-xl) var(--space-lg) var(--space-2xl);
     align-items: center;
     text-align: center;
   }
@@ -2498,7 +2459,7 @@ button {
 
 @media (max-width: 480px) {
   .container { padding: 0 14px; }
-  .section-hero-ref { padding: var(--space-lg) var(--space-sm); }
+  .section-hero-ref { padding: 0; }
 
   /* Header Mobile: garante visibilidade confortável de todos os controles sem cortes laterais */
   .brand-crest { width: 30px; height: 30px; }
