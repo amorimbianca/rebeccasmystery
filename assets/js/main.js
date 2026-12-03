@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeManager();
   initCinemaPreloader();
   initHeroInteractiveGradient();
+  initHeroParticles();
   initMobileMenu();
   initScrollReveal();
   initModals();
@@ -922,4 +923,145 @@ function initHeroInteractiveGradient() {
     heroSection.removeEventListener("mousemove", onMouseMove);
     heroSection.removeEventListener("mouseleave", onMouseLeave);
   }, { once: true });
+}
+
+/* ==========================================================================
+   PARTÍCULAS ATMOSFÉRICAS DA HERO — ACADEMIA SAINT CLAIRE
+   Poeira luminosa, brilhos de 4 pontas (✦) e conexões sutis na paleta oficial
+   ========================================================================== */
+function initHeroParticles() {
+  const canvas = document.getElementById("hero-particles-canvas");
+  const hero = document.getElementById("inicio");
+  if (!canvas || !hero) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let particles = [];
+  let rafId = null;
+  let mouse = { x: -9999, y: -9999 };
+
+  const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+
+  const createParticles = () => {
+    const count = width < 768 ? 28 : 58;
+    particles = Array.from({ length: count }, (_, idx) => {
+      const isStar = idx % 5 === 0;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -(0.12 + Math.random() * 0.28),
+        r: isStar ? 2.6 + Math.random() * 2.8 : 1.1 + Math.random() * 2.1,
+        alpha: 0.22 + Math.random() * 0.52,
+        phase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.012 + Math.random() * 0.022,
+        isStar,
+        tone: idx % 3
+      };
+    });
+  };
+
+  const resize = () => {
+    const rect = hero.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(width * dpr));
+    canvas.height = Math.max(1, Math.floor(height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    createParticles();
+  };
+
+  const drawFourPointStar = (x, y, size, color, alpha) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.moveTo(0, -size);
+    ctx.quadraticCurveTo(size * 0.16, -size * 0.16, size, 0);
+    ctx.quadraticCurveTo(size * 0.16, size * 0.16, 0, size);
+    ctx.quadraticCurveTo(-size * 0.16, size * 0.16, -size, 0);
+    ctx.quadraticCurveTo(-size * 0.16, -size * 0.16, 0, -size);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+
+  const render = () => {
+    ctx.clearRect(0, 0, width, height);
+    const dark = isDark();
+    const palette = dark
+      ? ["#F7F0EF", "#DFABC0", "#C18B9D"]
+      : ["#622D45", "#966477", "#B06D85"];
+    const lineColor = dark ? "rgba(217, 161, 180, 0.14)" : "rgba(130, 72, 96, 0.12)";
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.phase += p.twinkleSpeed;
+      p.x += p.vx + Math.sin(p.phase * 0.6) * 0.12;
+      p.y += p.vy;
+
+      if (p.y < -12) {
+        p.y = height + 12;
+        p.x = Math.random() * width;
+      }
+      if (p.x < -12) p.x = width + 12;
+      if (p.x > width + 12) p.x = -12;
+
+      const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
+      const finalAlpha = p.alpha * twinkle;
+      const color = palette[p.tone];
+
+      if (p.isStar) {
+        drawFourPointStar(p.x, p.y, p.r * 1.45, color, finalAlpha);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = finalAlpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Conexão sutil com o cursor ou partículas próximas
+      const dxm = p.x - mouse.x;
+      const dym = p.y - mouse.y;
+      const distMouse = Math.hypot(dxm, dym);
+      if (distMouse < 130) {
+        ctx.save();
+        ctx.strokeStyle = lineColor;
+        ctx.globalAlpha = (1 - distMouse / 130) * 0.7;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rafId = requestAnimationFrame(render);
+    }
+  };
+
+  resize();
+  render();
+
+  window.addEventListener("resize", resize, { passive: true });
+  hero.addEventListener("mousemove", (e) => {
+    const rect = hero.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  }, { passive: true });
+  hero.addEventListener("mouseleave", () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  }, { passive: true });
 }
